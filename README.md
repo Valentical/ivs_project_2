@@ -6,7 +6,7 @@ Ubuntu 64bit
 Autori
 ------
 
-Nazev tymu
+KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek
 - xmanass00 Šimon Maňásek 
 - xpekarm00 Matouš Pekař 
 - xsvecji00 Jiří Švec 
