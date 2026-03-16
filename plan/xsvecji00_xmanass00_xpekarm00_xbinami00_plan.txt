@@ -21,6 +21,7 @@ Systém pre správu verzií a hosting
 VCS: Git
 Hosting: https://github.com/
 Repozitář: https://github.com/Valentical/ivs_project_2
+Průběžná kontrola: do repozitáře byl pozvaný profil ivskontrola.
 
 ---------------------------------
 Fáze vývoje a rozdělení práce
