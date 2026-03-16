@@ -2,18 +2,17 @@ Prostredi
 ---------
 
 Ubuntu 64bit
-Windows 64bit
 
 Autori
 ------
 
 Nazev tymu
-- xlogin01 jmeno prijmeni 
-- xlogin02 jmeno prijmeni 
-- xlogin03 jmeno prijmeni 
-- xlogin04 jmeno prijmeni 
+- xmanass00 Šimon Maňásek 
+- xpekarm00 Matouš Pekař 
+- xsvecji00 Jiří Švec 
+- xbinami00 Michal Bína
 
 Licence
 -------
 
-Tento program je poskytovan...
+Tento program je poskytovan..

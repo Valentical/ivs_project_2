@@ -1,4 +1,4 @@
-xlogin01 100 (základ GUI a základní mat. operace)
-xlogin02 100 (pokročilé mat. operace)
-xlogin03 90 (profiling, instalátor)
-xlogin04 110 (testy, dokumentace)
+xmanass00 100 (základ GUI a základní mat. operace)
+xpekarm00 100 (pokročilé mat. operace)
+xsvecji00 100 (profiling, instalátor)
+xbinami00 100 (testy, dokumentace)
