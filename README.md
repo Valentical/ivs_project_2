@@ -7,9 +7,9 @@ Autori
 ------
 
 KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek
-- xmanass00 Šimon Maňásek 
-- xpekarm00 Matouš Pekař 
-- xsvecji00 Jiří Švec 
+- xsvecji00 Jiří Švec
+- xmanass00 Šimon Maňásek
+- xpekarm00 Matouš Pekař
 - xbinami00 Michal Bína
 
 Licence

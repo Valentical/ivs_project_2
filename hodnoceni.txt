@@ -1,4 +1,4 @@
-xmanass00 100 (základ GUI a základní mat. operace)
-xpekarm00 100 (pokročilé mat. operace)
-xsvecji00 100 (profiling, instalátor)
-xbinami00 100 (testy, dokumentace)
+xsvecji00 100 (terminalové demo pro funkčnost kalkulačky, vývoj logiky kalkulačky, vytvoření instalátoru, testovaní instalátoru)
+xmanass00 100 (specifikace matematické knihovny, vývoj matematické knihovny, testování celé aplikace, kontrola dokumentace a codereview)
+xpekarm00 100 (příprava makefile, návrh uživatelského rozhraní a codereview, vývoj uživatelského rozhraní pro kalkulačku, mockup dalších verzí)
+xbinami00 100 (vytvoření testů pro TDD, vytvoření testů na profiling, vývoj profilingu, vytvoření uživatelské příručky)

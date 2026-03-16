@@ -1,0 +1,71 @@
+===================================
+IVS - projekt 2 - týmový projekt
+===================================
+Skupina: KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek
+Členové: Jiří Švec (xsvecji00), Šimon Maňásek(xmanass00), Matouš Pekař (xpekarm00), Michal Bína (xbinami00)
+
+-----------------------------------
+Komunikace
+-----------------------------------
+Pro komunikaci jsme si zvolili discord a vytvořili si vlastní server přímo na tento projekt. Dále se budeme scházet
+aspoň jednu týdně osobně. Na discordu je textový kanál, kde každý člen týmu vloží svůj email a telefonní číslo.
+
+Pravidla:
+    1. Zavedli jsem denní ping, kdy vedoucí týmu označí všechny členy na discordu a ti pak musí na zprávu 
+       zareagovat. Tímto chceme zajist rychlou komunikaci
+    2. Pokud člověk do 24h nezareaguje na zprávu na discordu, tak mu voláme na mobil.
+
+----------------------------------
+Systém pre správu verzií a hosting
+----------------------------------
+VCS: Git
+Hosting: https://github.com/
+Repozitář: https://github.com/Valentical/ivs_project_2
+
+---------------------------------
+Fáze vývoje a rozdělení práce
+---------------------------------
+0: společná práce všech
+    -plánování projektu,
+    -nastavení pravidel komunikace,
+    -založení githubu,
+    -vytvoření discordu
+
+1:
+    -specifikace matematické knihovny - xmanass00,
+    -příprava makefile - xpekarm00,
+    -vytvoření testů pro TDD - xbinami00,
+    -terminalové demo pro funkčnost kalkulačky - xsvecji00
+
+2:
+    -vývoj matematické knihovny - xmanass00,
+    -vývoj logiky kalkulačky - xsvecji00,
+    -vytvoření testů na profiling, - xbinami00,
+    -návrh uživatelského rozhraní a codereview - xpekarm00
+
+3:
+    -vývoj profilingu - xbinami00,
+    -vývoj uživatelského rozhraní pro kalkulačku - xpekarm00
+    -testování celé aplikace - xmanass00,
+    -vytvoření instalátoru - xsvecji00
+
+4:
+    -kontrola dokumentace a codereview - xmanass00
+    -vytvoření uživatelské příručky - xbinami00 
+    -mockup dalších verzí - xpekarm00
+    -testovaní instalátoru - xsvecji00
+
+5: společná práce všech
+    -týmové zhodnocení projektu
+    -odevzdání individuálního ohodnocení
+    -příprava prezentace na obhajobu
+   
+---------------------------------
+Termíny
+---------------------------------
+15.3 - 16.3. Fáze 0
+16.3. - 20.3. Fáze 1
+21.3 - 5.4. Fáze 2
+6.4 - 19.4. Fáze 3
+20.4 - 24.4. Fáze 4
+25.4 - 10.5. Fáze 5
