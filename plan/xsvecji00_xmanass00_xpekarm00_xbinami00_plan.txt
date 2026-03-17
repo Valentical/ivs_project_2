@@ -16,7 +16,7 @@ Pravidla:
     2. Pokud člověk do 24h nezareaguje na zprávu na discordu, tak mu voláme na mobil.
 
 ----------------------------------
-Systém pre správu verzií a hosting
+Systém pro správu verzí a hosting
 ----------------------------------
 VCS: Git
 Hosting: https://github.com/
@@ -36,7 +36,7 @@ Fáze vývoje a rozdělení práce
     -specifikace matematické knihovny - xmanass00,
     -příprava makefile - xpekarm00,
     -vytvoření testů pro TDD - xbinami00,
-    -terminalové demo pro funkčnost kalkulačky - xsvecji00
+    -terminalové demo pro základní funkčnost kalkulačky - xsvecji00
 
 2:
     -vývoj matematické knihovny - xmanass00,
