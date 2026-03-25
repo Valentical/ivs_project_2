@@ -109,3 +109,24 @@ TEST(MatLib, Modulo_003) {
 TEST(MatLib, Modulo_004) {
     EXPECT_EQ(mat_mod(-10, -3), -1);
 }
+
+// power tests
+TEST(MatLib, Power_001) {
+    EXPECT_EQ(mat_pow(4, 2), 16);
+}
+
+TEST(MatLib, Power_002) {
+    EXPECT_EQ(mat_pow(4, 0), 1);
+}
+
+TEST(MatLib, Power_002) {
+    EXPECT_THROW(mat_pow(0, -2), std::invalid_argument);
+}
+
+TEST(MatLib, Power_002) {
+    EXPECT_THROW(mat_pow(0, 0), std::invalid_argument);
+}
+
+TEST(MatLib, Power_002) {
+    EXPECT_EQ(mat_pow(-5, -2), 0.04);
+}
