@@ -93,6 +93,14 @@ TEST(MatLib, Root_005) {
     EXPECT_EQ(mat_root(1, 5), 1);
 }
 
+TEST(MatLib, Root_006) {
+    EXPECT_EQ(mat_root(4, -2), 0.5);
+}
+
+TEST(MatLib, Root_007) {
+    EXPECT_THROW(mat_root(9, 0), std::invalid_argument);
+}
+
 // modulo tests
 TEST(MatLib, Modulo_001) {
     EXPECT_EQ(mat_mod(10, 3), 1);
@@ -110,6 +118,14 @@ TEST(MatLib, Modulo_004) {
     EXPECT_EQ(mat_mod(-10, -3), -1);
 }
 
+TEST(MatLib, Modulo_005) {
+    EXPECT_EQ(mat_mod(-10, -3), -1);
+}
+
+TEST(MatLib, Modulo_006) {
+    EXPECT_THROW(mat_mod(10, 0), std::invalid_argument);
+}
+
 // power tests
 TEST(MatLib, Power_001) {
     EXPECT_EQ(mat_pow(4, 2), 16);
@@ -119,14 +135,14 @@ TEST(MatLib, Power_002) {
     EXPECT_EQ(mat_pow(4, 0), 1);
 }
 
-TEST(MatLib, Power_002) {
+TEST(MatLib, Power_003) {
     EXPECT_THROW(mat_pow(0, -2), std::invalid_argument);
 }
 
-TEST(MatLib, Power_002) {
+TEST(MatLib, Power_004) {
     EXPECT_THROW(mat_pow(0, 0), std::invalid_argument);
 }
 
-TEST(MatLib, Power_002) {
+TEST(MatLib, Power_005) {
     EXPECT_EQ(mat_pow(-5, -2), 0.04);
 }

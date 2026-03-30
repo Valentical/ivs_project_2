@@ -27,4 +27,39 @@
 *.exe
 *.out
 *.app
+<<<<<<< HEAD
+
+# Binaries
+demo/demo
+demo/demo_run
+
+# Build outputs
+src/calculator
+src/run_tests
+src/stddev
+
+# Doxygen documentation
+src/html/
+src/latex/
+
+# Pack zip
+*.zip
+
+# Qt build files
+*.pro.user
+Makefile.Debug
+Makefile.Release
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+.qmake.stash
+
+# VSCode
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+=======
 .vscode/c_cpp_properties.json
+>>>>>>> d5fa03bee54a4bb6a754e0a93f893538bf158590
