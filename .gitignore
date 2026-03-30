@@ -27,6 +27,7 @@
 *.exe
 *.out
 *.app
+<<<<<<< HEAD
 
 # Binaries
 demo/demo
@@ -59,3 +60,6 @@ qrc_*.cpp
 # System files
 .DS_Store
 Thumbs.db
+=======
+.vscode/c_cpp_properties.json
+>>>>>>> d5fa03bee54a4bb6a754e0a93f893538bf158590
