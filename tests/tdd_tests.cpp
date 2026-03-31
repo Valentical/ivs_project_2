@@ -61,7 +61,7 @@ TEST(MatLib, Factorial_003) {
 }
 
 TEST(MatLib, Factorial_004) {
-    EXPECT_EQ(mat_fac(69), 1.71122e+98);
+    EXPECT_NEAR(mat_fac(69), 1.71122e+98, 1e93);
 }
 
 TEST(MatLib, Factorial_005) {
@@ -82,7 +82,7 @@ TEST(MatLib, Root_002) {
 }
 
 TEST(MatLib, Root_003) {
-    EXPECT_EQ(mat_root(-27, 3), 3);
+    EXPECT_EQ(mat_root(-27, 3), -3);
 }
 
 TEST(MatLib, Root_004) {

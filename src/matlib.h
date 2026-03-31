@@ -6,7 +6,8 @@
 
 #ifndef MATLIB_H
 #define MATLIB_H
-#include <math.h>
+#include <cmath>
+#include <stdexcept>
 
 /**
  * @brief Arithmetic addition of two doubles
