@@ -46,12 +46,21 @@ src/latex/
 
 # Qt build files
 *.pro.user
+*.pro.user.*
+*.creator.user
+*.qmlproject.user
+*.user.*
 Makefile.Debug
 Makefile.Release
 moc_*.cpp
+moc_*.h
 ui_*.h
 qrc_*.cpp
 .qmake.stash
+debug/
+release/
+build/
+object_script.*
 
 # VSCode
 .vscode/
