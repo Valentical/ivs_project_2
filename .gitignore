@@ -65,3 +65,6 @@ Thumbs.db
 >>>>>>> d5fa03bee54a4bb6a754e0a93f893538bf158590
 src/numbers.txt
 src/profiling
+profiling/stddev
+profiling/data_1000000.txt
+profiling/numbers.txt
