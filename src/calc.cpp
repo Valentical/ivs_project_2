@@ -12,25 +12,11 @@
 #include <cmath>
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
+
+#include "matlib.h"
 
 using namespace std;
-
-// ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ 
-double mat_add(double a, double b) {
-    return a + b;
-}
-double mat_sub(double a, double b) {
-    return a - b;
-}
-double mat_fac(int n) {
-    if (n <= 1) return 1;
-    return n * mat_fac(n - 1);
-}
-double mat_pow(double base, double exp) {
-    return std::pow(base, exp);
-}
-// ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑
-
 
 
 
@@ -58,10 +44,10 @@ public:
     bool has_new_number = false;
     State state = ENTERING_NUMBER;
 
-    std::string display_result = "0";
+    std::string display_result = "";
     std::string display_number = "";
 
-    unsigned char precision = 15; 
+    unsigned char precision = 10;
 
     void action(char input);
     void enter_number(char input);
@@ -94,22 +80,22 @@ void Calculator::apply_operation() {
             result = mat_sub(result, current_number);
             break;
         case '*':
-            result = result * current_number;
+            result = mat_mul(result, current_number);
             break;
         case '/':
-            return;
+            result = mat_div(result, current_number);
             break;
         case 'p': case '^':
             result = mat_pow(result, current_number);
             break;
         case 'r':
-            return;
+            result = mat_root(result, current_number);
             break;
         case '!':
             result = mat_fac(current_number);
             break;
         case 'm': case '%':
-            return;
+            result = mat_mod(result, current_number);
             break;
         case '=':
             result = current_number;
@@ -131,26 +117,42 @@ void Calculator::apply_operation() {
  */
 void Calculator::enter_number(char input) {
     if (state == SHOWING_RESULT) {
-        display_number = "";
+        if (display_number != "-0")
+            display_number = "";
         state = ENTERING_NUMBER;
     }
+
     if (input == '.' || input == ',')
-        input = '.';
-    if (has_new_number && input == '.' && dot_used)
+        input = ',';
+    if (has_new_number && input == ',' && dot_used)
         return;
     if (!has_new_number)
         dot_used = false;
-    if (input == '.' && !has_new_number) {
+    if (input == ',') {
         dot_used = true;
-        display_number += '0';
+        if (!has_new_number)
+            display_number += '0';
     }
 
-    display_number += input;
+    if ((display_number == "0" || display_number == "-0" ) && input != ',')
+        if (display_number == "-0") {
+            display_number.pop_back();
+            display_number.push_back(input);
+        }
+        else
+            display_number = input;
+
+    else
+        display_number += input;
+
     has_new_number = true;
+
+    std::replace(display_number.begin(), display_number.end(), ',', '.');
 
     if (!display_number.empty()) {
         current_number = stod(display_number);
     }
+    std::replace(display_number.begin(), display_number.end(), '.', ',');
 }
 
 /**
@@ -167,11 +169,13 @@ std::string Calculator::format_double(double result) {
     oss << std::fixed << std::setprecision(precision) << result;
     display_result = oss.str();
 
+    std::replace(display_result.begin(), display_result.end(), '.', ',');
     while (display_result.back() == '0') {
         display_result.pop_back();
     }
-    if (display_result.back() == '.')
+    if (display_result.back() == ',')
         display_result.pop_back();
+
     return display_result;
 }
 
@@ -195,6 +199,22 @@ void Calculator::operation(char input) {
 
     state = SHOWING_RESULT;
     display_result = format_double(result);
+    if (last_operation == 'r') {
+        display_result.insert(0, "ʸ√ ");
+    }
+    else {
+        display_result.push_back(' ');
+        std::string operation_string = "";
+        if (last_operation == '/')
+            operation_string = "÷";
+        else if (last_operation == '*')
+            operation_string = "×";
+         
+        if (operation_string != "")
+            display_result += operation_string;
+        else
+            display_result.push_back(last_operation);
+    }
     current_number = 0;
     display_number = "";
 }
@@ -217,7 +237,7 @@ void Calculator::unary_operation(char op) {
         apply_operation();
         has_new_number = false;
     }
-    else if (!has_new_number && last_operation == '=') {
+    else if (!has_new_number && last_operation == '=' && op == '=') {
         current_number = last_operand_number;
         last_operation = previous_operation;
         has_new_number = true;
@@ -232,10 +252,10 @@ void Calculator::unary_operation(char op) {
     else
         last_operation = '=';
     
-    display_result = format_double(result);
+    display_number = format_double(result);
     state = SHOWING_RESULT;
     current_number = 0;
-    display_number = "0";
+    display_result = "";
 }
 
 /**
@@ -253,7 +273,12 @@ void Calculator::negate() {
     }
 
     if (!display_number.empty()) {
+        if (display_number == "-")
+            display_number.push_back('0');
+
+        std::replace(display_number.begin(), display_number.end(), ',', '.');
         current_number = stod(display_number);
+        std::replace(display_number.begin(), display_number.end(), '.', ',');
     }
 
     has_new_number = true;
@@ -268,6 +293,8 @@ void Calculator::negate() {
  */
 void Calculator::backspace() {
     if (!display_number.empty()) {
+        if (display_number.back() == ',')
+            dot_used = false;
         display_number.pop_back();
         if (display_number == "-") {
             display_number.pop_back();
@@ -291,9 +318,11 @@ void Calculator::clear() {
     result = 0;
     current_number = 0;
     last_operation = 0;
-    display_result = "0";
+    dot_used = false;
+    display_result = "";
     display_number = "";
     state = ENTERING_NUMBER;
+    has_new_number = false;
 }
 
 /**
@@ -311,45 +340,55 @@ void Calculator::clear() {
  * @param input The character input from the user.
  */
 void Calculator::action(char input) {
+    try {
+        switch (input) {
+            // number
+            case '0': case '1': case '2': case '3': case '4': case '5':
+            case '6': case '7': case '8': case '9': case '.': case ',': // √
+                enter_number(input);
+                break;
 
-    switch (input) {
-        // number
-        case '0': case '1': case '2': case '3': case '4': case '5':
-        case '6': case '7': case '8': case '9': case '.': case ',':
-            enter_number(input);
-            break;
+            // operation
+            case '+': case '-': case '*': case '/': case 'p': 
+            case '^': case 'r': case 'm': case '%':
+                operation(input);
+                break;
 
-        // operation
-        case '+': case '-': case '*': case '/': case 'p': 
-        case '^': case 'r': case 'm': case '%':
-            operation(input);
-            break;
+            // unary operation
+            case '!': case '=': case '\n':
+                if (input == '\n')
+                    input = '=';
+                unary_operation(input);
+                break;
 
-        // unary operation
-        case '!': case '=': case '\n':
-            if (input == '\n')
-                input = '=';
-            unary_operation(input);
-            break;
+            // clear
+            case 'c':
+                clear();
+                break;
 
-        // clear
-        case 'c':
-            clear();
-            break;
+            // negate
+            case 'n':
+                negate();
+                break;
 
-        // negate
-        case 'n':
-            negate();
-            break;
+            // backspace 
+            case 127:
+                backspace();
+                break;
 
-        // backspace 
-        case 127:
-            backspace();
-            break;
+            // ignore others
+            default:
+                break;
+        }
+    }
+    catch (const std::exception& e) {
+        display_number = e.what(); 
+        display_number.push_back('!');
+        state = SHOWING_RESULT;
 
-        // ignore others
-        default:
-            break;
+        current_number = 0;
+        display_result = "ERROR";
+        has_new_number = false;
     }
 }
 
