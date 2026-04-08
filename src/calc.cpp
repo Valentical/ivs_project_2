@@ -13,11 +13,11 @@
 #include <sstream>
 #include <iomanip>
 #include <algorithm>
+#include <unordered_map>
 
 #include "matlib.h"
 
 using namespace std;
-
 
 
 /**
@@ -31,6 +31,11 @@ enum State {
     SHOWING_RESULT,
 };
 
+/**
+ * @brief Class representing a simple calculator.
+ *
+ * Supports basic arithmetic, unary operations, memory, and display formatting.
+ */
 class Calculator {
 public:
     double result = 0;
@@ -46,8 +51,13 @@ public:
 
     std::string display_result = "";
     std::string display_number = "";
+    const double SCIENCE_UPPER_THRESHOLD = 1e10;
+    const double SCIENCE_LOWER_THRESHOLD = 1e-6;
+    const char SCIENCE_PRECISION = 6;
+    const char FIXED_PRECISION = 10;
+    const char DISPLAY_LENGHT = 20;
 
-    unsigned char precision = 10;
+    std::unordered_map<char, double> mem;
 
     void action(char input);
     void enter_number(char input);
@@ -58,6 +68,8 @@ public:
     void negate();
     void backspace();
     void clear();
+    void memory_write(char input);
+    void memory_read(char input);
 };
 
 
@@ -65,8 +77,8 @@ public:
  * @brief Applies the last operation to the current result.
  *
  * Updates calculator's result by applying the operation
- * stored in last operation to the current number.
- * If no operation is set, the current number becomes the result.
+ * stored in last_operation to the current_number.
+ * If no operation is set, the current_number becomes the result.
  */
 void Calculator::apply_operation() {
     previous_operation = last_operation;
@@ -107,15 +119,16 @@ void Calculator::apply_operation() {
 }
 
 /**
- * @brief Add a digit to the current number.
+ * @brief Add a digit or decimal point to current number.
  *
- * If the calculator shows a result, clear it first.
- * Add the input digit to display number.
- * Update current number and set new number is entered.
+ * If calculator is showing result, clear it first.
+ * Updates display_number and current_number.
  *
- * @param input The digit to add ('0'-'9').
+ * @param input Digit '0'-'9' or decimal '.'/','.
  */
 void Calculator::enter_number(char input) {
+    if (display_number.size() > DISPLAY_LENGHT)
+        return;
     if (state == SHOWING_RESULT) {
         if (display_number != "-0")
             display_number = "";
@@ -156,36 +169,49 @@ void Calculator::enter_number(char input) {
 }
 
 /**
- * @brief Convert number in double to string
-*
- * Removes zeros from end of number.
- * If number is integer, it removes decimal point.
+ * @brief Convert double to formatted string.
  *
- * @param result number to convert
- * @return number converted to string
+ * Uses fixed or scientific notation depending on number size.
+ * Removes redundant zeros for fixed notation.
+ *
+ * @param result Number to format.
+ * @return Formatted string.
  */
 std::string Calculator::format_double(double result) {
     std::ostringstream oss;
-    oss << std::fixed << std::setprecision(precision) << result;
-    display_result = oss.str();
+    std::string formatted;
 
-    std::replace(display_result.begin(), display_result.end(), '.', ',');
-    while (display_result.back() == '0') {
-        display_result.pop_back();
+    double abs_val = fabs(result);
+    bool use_scientific = (abs_val >= SCIENCE_UPPER_THRESHOLD) ||
+                          (abs_val > 0 && abs_val < SCIENCE_LOWER_THRESHOLD);
+
+    if (use_scientific) {
+        oss << std::scientific << std::setprecision(SCIENCE_PRECISION) << result;
+    } else {
+        oss << std::fixed << std::setprecision(FIXED_PRECISION) << result;
     }
-    if (display_result.back() == ',')
-        display_result.pop_back();
 
-    return display_result;
+    formatted = oss.str();
+
+    std::replace(formatted.begin(), formatted.end(), '.', ',');
+
+    if (!use_scientific) {
+        while (!formatted.empty() && formatted.back() == '0') {
+            formatted.pop_back();
+        }
+        if (!formatted.empty() && formatted.back() == ',') {
+            formatted.pop_back();
+        }
+    }
+
+    return formatted;
 }
 
 /**
- * @brief Apply operation to the current number.
+ * @brief Apply binary operation.
  *
- * If a new number was entered, update the result using the last operation.
- * Then set last operation to the new operation.
- * Reset current number and display number.
- * Switch the calculator to SHOWING_RESULT state and update display result.
+ * If new number entered, first update result using last operation.
+ * Updates display_result, display_number, and current_number.
  *
  * @param input Operation character.
  */
@@ -220,17 +246,12 @@ void Calculator::operation(char input) {
 }
 
 /**
- * @brief Applies a unary operation to the current result.
+ * @brief Apply unary operation to result.
  *
- * If a new number has been entered, first applies the last binary operation.
- * Then performs the specified unary operation:
- * - '!' computes the factorial of result.
- * - '=' sets last operation to '=' without changing the result.
+ * Supports factorial '!' and repeat '='.
+ * Updates display_number and sets state to SHOWING_RESULT.
  *
- * Updates display result, switches to SHOWING_RESULT state,
- * and resets current number to 0.
- *
- * @param
+ * @param op Unary operation character.
  */
 void Calculator::unary_operation(char op) {
     if (has_new_number) {
@@ -245,8 +266,7 @@ void Calculator::unary_operation(char op) {
     }
 
     if (op == '!') {
-        last_operation = '!';
-        last_operand_number = 0;
+        last_operation = '='; 
         result = mat_fac(result);
     }
     else
@@ -259,11 +279,10 @@ void Calculator::unary_operation(char op) {
 }
 
 /**
- * @brief Negates the current number in the calculator.
+ * @brief Negate current number.
  *
- * If current number starts with '-', it removes it (making
- * the number positive). Otherwise, it adds '-' to the beginning (making it negative).
- * Updates the current_number and display_number.
+ * If number is positive, make it negative, and vice versa.
+ * Updates display_number and current_number.
  */
 void Calculator::negate() {
     if (!display_number.empty() && display_number[0] == '-') {
@@ -285,11 +304,10 @@ void Calculator::negate() {
 }
 
 /**
- * @brief Removes last digit from the current number.
+ * @brief Remove last digit from current number.
  *
- * If the display number is not empty, removes its last character.
- * Updates current number. If the display becomes empty,
- * current number is set to 0. Sets that a new number has been entered.
+ * Updates current_number and display_number.
+ * If display becomes empty, current_number is set to 0.
  */
 void Calculator::backspace() {
     if (!display_number.empty()) {
@@ -299,20 +317,21 @@ void Calculator::backspace() {
         if (display_number == "-") {
             display_number.pop_back();
         }
-        if (!display_number.empty())
+        if (!display_number.empty()) {
+            std::replace(display_number.begin(), display_number.end(), ',', '.');
             current_number = stod(display_number);
-        else 
+            std::replace(display_number.begin(), display_number.end(), '.', ',');
+        } else 
             current_number = 0;
     }
     has_new_number = true;
+    state = ENTERING_NUMBER;
 }
 
 /**
- * @brief Resets display and memory.
+ * @brief Clear calculator.
  *
- * Sets result, current number and last operation to zero.
- * Sets display result to "0" and clears display number.
- * Enters state ENTERING_NUMBER.
+ * Resets result, current number, display, and state.
  */
 void Calculator::clear() {
     result = 0;
@@ -326,18 +345,36 @@ void Calculator::clear() {
 }
 
 /**
- * @brief Processes a single input character and executes the corresponding calculator action.
+ * @brief Write result to memory.
  *
- * Sends input to appropriate method:
- * - Numbers ('0'-'9') are handled by enter_number()
- * - Operations ('+', '-', '*', '/', etc.) are handled by operation()
- * - '=' or Enter triggers equal()
- * - 'c' clears the calculator
- * - 'n' negates the current number
- * - Backspace (ASCII 127) removes the last digit of the current number
- * Other characters are ignored.
+ * @param input Memory key character.
+ */
+void Calculator::memory_write(char input) {
+    input = std::tolower(input);
+    mem[input] = result;
+}
+
+/**
+ * @brief Read value from memory.
  *
- * @param input The character input from the user.
+ * Updates current_number and display_number.
+ *
+ * @param input Memory key character.
+ */
+void Calculator::memory_read(char input) {
+    current_number = mem[input];
+    display_number = format_double(current_number);
+    has_new_number = true;
+    state = ENTERING_NUMBER;
+}
+
+/**
+ * @brief Process single character input.
+ *
+ * Calls appropriate method based on input:
+ * digits, operations, unary, clear, negate, backspace, memory.
+ *
+ * @param input Character input.
  */
 void Calculator::action(char input) {
     try {
@@ -376,6 +413,16 @@ void Calculator::action(char input) {
                 backspace();
                 break;
 
+            // memory write
+            case 'X': case 'Y': case 'Z':
+                memory_write(input);
+                break;
+
+            // memory read
+            case 'x': case 'y': case 'z':
+                memory_read(input);
+                break;
+
             // ignore others
             default:
                 break;
@@ -389,6 +436,7 @@ void Calculator::action(char input) {
         current_number = 0;
         display_result = "ERROR";
         has_new_number = false;
+        last_operation = '=';
     }
 }
 
@@ -453,6 +501,7 @@ int main() {
     char input = 0;
     render(calc, ' ');
     while (true) {
+
         input = read_char();
         if (input == 'q') break;
         calc.action(input);
