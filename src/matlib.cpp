@@ -104,7 +104,7 @@ double mat_fac(const double a) {
         throw std::invalid_argument("Factorial requires non-negative integer");
     }
     if (a > 69) {
-        throw std::out_of_range("Resutl too large"); // Note: You have a minor typo here ("Resutl") in your original code
+        throw std::out_of_range("Result too large");
     }
 
     if (a == 1 || a == 0) {
