@@ -61,6 +61,8 @@ debug/
 release/
 build/
 object_script.*
+src/calculator-app/Makefile
+src/calculator-app/calculator
 
 # VSCode
 .vscode/
