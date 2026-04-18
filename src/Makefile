@@ -14,7 +14,7 @@ STDDEV_BIN = stddev
 # Qt source directory
 QT_SRC     = calculator-app
 # qmake binary
-QMAKE      = qmake
+QMAKE      = qmake6
 
 .PHONY: all pack clean test run doc stddev help qt run-qt
 

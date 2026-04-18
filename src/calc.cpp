@@ -6,16 +6,18 @@
 
 #include <iostream>
 #include <string>
-#include <termios.h>
-#include <unistd.h>
 #include <cstdlib>
 #include <cmath>
 #include <sstream>
 #include <iomanip>
+#include "calc.h"
 
 using namespace std;
 
-// ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ 
+#ifndef QT_BUILD
+// ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓
+#include <termios.h>
+#include <unistd.h>
 double mat_add(double a, double b) {
     return a + b;
 }
@@ -30,50 +32,7 @@ double mat_pow(double base, double exp) {
     return std::pow(base, exp);
 }
 // ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑
-
-
-
-
-/**
- * @brief Calculator display states.
- *
- * - ENTERING_NUMBER: User is typing a number.
- * - SHOWING_RESULT: Calculator is showing the result of an operation.
- */
-enum State {
-    ENTERING_NUMBER,
-    SHOWING_RESULT,
-};
-
-class Calculator {
-public:
-    double result = 0;
-    double current_number = 0;
-    double last_operand_number = 0;
-    bool dot_used = false;
-
-    char last_operation = 0;
-    char previous_operation = 0;
-
-    bool has_new_number = false;
-    State state = ENTERING_NUMBER;
-
-    std::string display_result = "0";
-    std::string display_number = "";
-
-    unsigned char precision = 15; 
-
-    void action(char input);
-    void enter_number(char input);
-    std::string format_double(double result);
-    void operation(char input);
-    void apply_operation();
-    void unary_operation(char op);
-    void negate();
-    void backspace();
-    void clear();
-};
-
+#endif
 
 /**
  * @brief Applies the last operation to the current result.
@@ -117,7 +76,7 @@ void Calculator::apply_operation() {
         default:
             result = current_number;
             break;
-    }  
+    }
 }
 
 /**
@@ -155,7 +114,7 @@ void Calculator::enter_number(char input) {
 
 /**
  * @brief Convert number in double to string
-*
+ *
  * Removes zeros from end of number.
  * If number is integer, it removes decimal point.
  *
@@ -210,7 +169,7 @@ void Calculator::operation(char input) {
  * Updates display result, switches to SHOWING_RESULT state,
  * and resets current number to 0.
  *
- * @param
+ * @param op Operation character.
  */
 void Calculator::unary_operation(char op) {
     if (has_new_number) {
@@ -231,7 +190,7 @@ void Calculator::unary_operation(char op) {
     }
     else
         last_operation = '=';
-    
+
     display_result = format_double(result);
     state = SHOWING_RESULT;
     current_number = 0;
@@ -274,7 +233,7 @@ void Calculator::backspace() {
         }
         if (!display_number.empty())
             current_number = stod(display_number);
-        else 
+        else
             current_number = 0;
     }
     has_new_number = true;
@@ -311,7 +270,6 @@ void Calculator::clear() {
  * @param input The character input from the user.
  */
 void Calculator::action(char input) {
-
     switch (input) {
         // number
         case '0': case '1': case '2': case '3': case '4': case '5':
@@ -320,7 +278,7 @@ void Calculator::action(char input) {
             break;
 
         // operation
-        case '+': case '-': case '*': case '/': case 'p': 
+        case '+': case '-': case '*': case '/': case 'p':
         case '^': case 'r': case 'm': case '%':
             operation(input);
             break;
@@ -342,7 +300,7 @@ void Calculator::action(char input) {
             negate();
             break;
 
-        // backspace 
+        // backspace
         case 127:
             backspace();
             break;
@@ -353,12 +311,7 @@ void Calculator::action(char input) {
     }
 }
 
-
-
-
-
-
-
+#ifndef QT_BUILD
 // ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓
 termios original_term;
 void terminal(const string& command, Calculator& calc) {
@@ -391,10 +344,10 @@ void disable_raw_wrapper() {
 void render(Calculator& calc, char last_input) {
     cout << "\033[H\033[J";
     if (calc.last_operation == '=')
-        cout << "OPERATION:  " << endl; 
-    else 
-        cout << "OPERATION:  " << calc.last_operation << endl; 
-    
+        cout << "OPERATION:  " << endl;
+    else
+        cout << "OPERATION:  " << calc.last_operation << endl;
+
     cout << "RESULT:  " << calc.display_result << endl;
     cout << "NUMBER:  " << (calc.display_number.empty() ? "0" : calc.display_number) << endl;
     cout << "----------------------" << endl;
@@ -421,4 +374,5 @@ int main() {
     }
     return 0;
 }
-// ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ 
+// ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑
+#endif
