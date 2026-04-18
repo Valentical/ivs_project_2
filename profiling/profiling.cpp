@@ -1,6 +1,6 @@
 #include<iostream>
 #include <iomanip>
-#include "matlib.h"
+#include "../src/matlib.h"
 
 int main() {
 	double x = 0;

@@ -8,13 +8,9 @@
 
 #include <string>
 #include "../matlib.h"
+#include <unordered_map>
+#include "matlib.h"
 
-/**
- * @brief Calculator display states.
- *
- * - ENTERING_NUMBER: User is typing a number.
- * - SHOWING_RESULT: Calculator is showing the result of an operation.
- */
 enum State {
     ENTERING_NUMBER,
     SHOWING_RESULT,
@@ -33,10 +29,15 @@ public:
     bool has_new_number = false;
     State state = ENTERING_NUMBER;
 
-    std::string display_result = "0";
+    std::string display_result = "";
     std::string display_number = "";
+    const double SCIENCE_UPPER_THRESHOLD = 1e10;
+    const double SCIENCE_LOWER_THRESHOLD = 1e-6;
+    const char SCIENCE_PRECISION = 6;
+    const char FIXED_PRECISION = 10;
+    const char DISPLAY_LENGHT = 20;
 
-    unsigned char precision = 15;
+    std::unordered_map<char, double> mem;
 
     void action(char input);
     void enter_number(char input);
@@ -47,4 +48,6 @@ public:
     void negate();
     void backspace();
     void clear();
+    void memory_write(char input);
+    void memory_read(char input);
 };

@@ -71,3 +71,6 @@ Thumbs.db
 .vscode/c_cpp_properties.json
 src/numbers.txt
 src/profiling
+profiling/stddev
+profiling/data_1000000.txt
+profiling/numbers.txt
