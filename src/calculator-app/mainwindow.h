@@ -1,0 +1,35 @@
+/**
+ * @file mainwindow.h
+ * @brief Main window of the calculator
+ */
+
+#pragma once
+
+#include <QWidget>
+#include <QPushButton>
+#include <QLabel>
+#include <QGridLayout>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include "../calc.h"
+
+class MainWindow : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+
+private slots:
+    void onButtonClicked(char input);
+
+private:
+    Calculator calc;
+
+    QLabel *display_number;
+    QLabel *display_operation;
+
+    QPushButton *makeButton(const QString &label, char input,
+                            const QString &style = "digit");
+
+    void updateDisplay();
+};

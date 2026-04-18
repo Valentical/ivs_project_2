@@ -18,19 +18,6 @@ using namespace std;
 // ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓ ONLY FOR DEBUGGING ↓
 #include <termios.h>
 #include <unistd.h>
-double mat_add(double a, double b) {
-    return a + b;
-}
-double mat_sub(double a, double b) {
-    return a - b;
-}
-double mat_fac(int n) {
-    if (n <= 1) return 1;
-    return n * mat_fac(n - 1);
-}
-double mat_pow(double base, double exp) {
-    return std::pow(base, exp);
-}
 // ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑ ONLY FOR DEBUGGING ↑
 #endif
 

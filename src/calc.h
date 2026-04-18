@@ -7,6 +7,7 @@
 #pragma once
 
 #include <string>
+#include "../matlib.h"
 
 /**
  * @brief Calculator display states.
