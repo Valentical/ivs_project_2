@@ -6,8 +6,8 @@
 #include "mainwindow.h"
 
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
-    setWindowTitle("Kalkulačka");
-    setFixedSize(340, 520);
+    setWindowTitle("Kamkumačka");
+    setFixedSize(340, 580);
 
     QVBoxLayout *root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -38,6 +38,24 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     btnRoot->setContentsMargins(10, 10, 10, 10);
     btnRoot->setSpacing(7);
 
+    // Řada mem: X Y Z x y z
+    QHBoxLayout *rowMem = new QHBoxLayout();
+    rowMem->setSpacing(7);
+    rowMem->addWidget(makeButton("X", 'X', "mem-write"));
+    rowMem->addWidget(makeButton("Y", 'Y', "mem-write"));
+    rowMem->addWidget(makeButton("Z", 'Z', "mem-write"));
+    rowMem->addWidget(makeButton("x", 'x', "mem-read"));
+    rowMem->addWidget(makeButton("y", 'y', "mem-read"));
+    rowMem->addWidget(makeButton("z", 'z', "mem-read"));
+    btnRoot->addLayout(rowMem);
+
+    // Dělič
+    QFrame *divider = new QFrame();
+    divider->setFrameShape(QFrame::HLine);
+    divider->setStyleSheet("color: #D3D1C7;");
+    divider->setFixedHeight(1);
+    btnRoot->addWidget(divider);
+
     // Řada 1: x², √x, xʸ, ʸ√x, n!
     QHBoxLayout *row1 = new QHBoxLayout();
     row1->setSpacing(7);
@@ -48,12 +66,31 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     row1->addWidget(makeButton("n!",  '!', "fn"));
     btnRoot->addLayout(row1);
 
-    // Řada 2: C, +/−, %, ⌫
+    // Řada 2: C, +/−, %mod, ⌫
     QHBoxLayout *row2 = new QHBoxLayout();
     row2->setSpacing(7);
     row2->addWidget(makeButton("C",   'c', "clear"));
     row2->addWidget(makeButton("+/−", 'n', "util"));
-    row2->addWidget(makeButton("%",   '%', "util"));
+
+    // % tlačítko s malým "mod" textem
+    QPushButton *btnMod = new QPushButton();
+    btnMod->setProperty("style-type", "util");
+    QVBoxLayout *modLayout = new QVBoxLayout(btnMod);
+    modLayout->setContentsMargins(0, 4, 0, 4);
+    modLayout->setSpacing(0);
+    QLabel *modMain = new QLabel("%");
+    modMain->setAlignment(Qt::AlignCenter);
+    modMain->setStyleSheet("font-size: 15px; color: #5F5E5A; background: transparent;");
+    QLabel *modSub = new QLabel("mod");
+    modSub->setAlignment(Qt::AlignCenter);
+    modSub->setStyleSheet("font-size: 8px; color: #5F5E5A; background: transparent;");
+    modLayout->addWidget(modMain);
+    modLayout->addWidget(modSub);
+    connect(btnMod, &QPushButton::clicked, this, [this]() {
+        onButtonClicked('%');
+    });
+
+    row2->addWidget(btnMod);
     row2->addWidget(makeButton("⌫",  127, "util"));
     btnRoot->addLayout(row2);
 
@@ -97,6 +134,13 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
 
     root->addWidget(btnWidget);
 
+    // --- Footer ---
+    QLabel *footer = new QLabel("© 2026 KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek");
+    footer->setAlignment(Qt::AlignCenter);
+    footer->setObjectName("footer");
+    footer->setFixedHeight(18);
+    root->addWidget(footer);
+
     // --- Stylesheet ---
     setStyleSheet(R"(
         QWidget {
@@ -105,6 +149,8 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
         }
         QWidget#display {
             background-color: #F1EFE8;
+            border-bottom: 1px solid #D3D1C7;
+            border-top: 1px solid #D3D1C7;
         }
         QLabel#displayOperation {
             font-size: 11px;
@@ -121,6 +167,18 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
             border-radius: 8px;
             min-height: 44px;
             font-size: 15px;
+        }
+        QPushButton[style-type="mem-read"] {
+            background-color: #E1F5EE;
+            border: 1px solid #9FE1CB;
+            color: #085041;
+            font-size: 12px;
+        }
+        QPushButton[style-type="mem-write"] {
+            background-color: #E6F1FB;
+            border: 1px solid #B5D4F4;
+            color: #0C447C;
+            font-size: 12px;
         }
         QPushButton[style-type="digit"] {
             background-color: #FFFFFF;
@@ -159,6 +217,11 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
         QPushButton:hover {
             opacity: 0.85;
         }
+        QLabel#footer {
+            font-size: 10px;
+            color: #B4B2A9;
+            padding: 1px 0;
+        }
     )");
 }
 
@@ -173,29 +236,23 @@ QPushButton *MainWindow::makeButton(const QString &label, char input,
 }
 
 void MainWindow::onButtonClicked(char input) {
+    std::string saved_result = calc.display_result;
+
+    // Před memory write synchronizuj result s current_number
+    if ((input == 'X' || input == 'Y' || input == 'Z') && calc.has_new_number) {
+        calc.result = calc.current_number;
+    }
+
     calc.action(input);
+
+    if (input == 'x' || input == 'y' || input == 'z') {
+        calc.display_result = saved_result;
+    }
+
     updateDisplay();
 }
 
 void MainWindow::updateDisplay() {
-    // Horní řádek: aktuální operace
-    if (calc.last_operation == 0 || calc.last_operation == '=')
-        display_operation->setText("");
-    else
-        display_operation->setText(
-            QString::fromStdString(calc.display_result) + " " +
-            QChar(calc.last_operation)
-        );
-
-    // Spodní řádek: zadávané číslo nebo výsledek
-    if (calc.state == SHOWING_RESULT)
-        display_number->setText(
-            QString::fromStdString(calc.display_result)
-        );
-    else
-        display_number->setText(
-            calc.display_number.empty()
-                ? "0"
-                : QString::fromStdString(calc.display_number)
-        );
+    display_operation->setText(QString::fromStdString(calc.display_result));
+    display_number->setText(QString::fromStdString(calc.display_number.empty() ? "0" : calc.display_number));
 }
