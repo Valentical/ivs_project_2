@@ -231,6 +231,21 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
         QPushButton:hover {
             opacity: 0.85;
         }
+        QPushButton:pressed {
+            background-color: #D3D1C7;
+        }
+        QPushButton[style-type="mem-read"]:pressed {
+            background-color: #9FE1CB;
+        }
+        QPushButton[style-type="mem-write"]:pressed {
+            background-color: #B5D4F4;
+        }
+        QPushButton[style-type="clear"]:pressed {
+            background-color: #F09595;
+        }
+        QPushButton[style-type="equals"]:pressed {
+            background-color: #444441;
+        }
         QLabel#footer {
             font-size: 10px;
             color: #B4B2A9;
