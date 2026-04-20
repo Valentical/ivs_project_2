@@ -296,25 +296,64 @@ void MainWindow::onButtonClicked(char input) {
 
 void MainWindow::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
+        // digits 0-9
         case Qt::Key_0: case Qt::Key_1: case Qt::Key_2:
         case Qt::Key_3: case Qt::Key_4: case Qt::Key_5:
         case Qt::Key_6: case Qt::Key_7: case Qt::Key_8:
         case Qt::Key_9:
             onButtonClicked('0' + (event->key() - Qt::Key_0));
             break;
-        case Qt::Key_Plus:      onButtonClicked('+'); break;
-        case Qt::Key_Minus:     onButtonClicked('-'); break;
-        case Qt::Key_Asterisk:  onButtonClicked('*'); break;
-        case Qt::Key_Slash:     onButtonClicked('/'); break;
-        case Qt::Key_Percent:   onButtonClicked('%'); break;
+
+        // basic operators
+        case Qt::Key_Plus:      onButtonClicked('+'); break;  // addition
+        case Qt::Key_Minus:     onButtonClicked('-'); break;  // subtraction
+        case Qt::Key_Asterisk:  onButtonClicked('*'); break;  // multiplication
+        case Qt::Key_Slash:     onButtonClicked('/'); break;  // division
+        case Qt::Key_Percent:   onButtonClicked('%'); break;  // modulo
+
+        // equals / confirm
         case Qt::Key_Return:
         case Qt::Key_Enter:     onButtonClicked('='); break;
-        case Qt::Key_Backspace: onButtonClicked(127); break;
+
+        // editing
+        case Qt::Key_Backspace: onButtonClicked(127); break;  // delete last digit
+
+        // clear
         case Qt::Key_Delete:
         case Qt::Key_Escape:    onButtonClicked('c'); break;
+
+        // decimal separator
         case Qt::Key_Comma:
         case Qt::Key_Period:    onButtonClicked('.'); break;
-        case Qt::Key_Exclam:    onButtonClicked('!'); break;
+
+        // advanced operators
+        case Qt::Key_AsciiCircum:
+        case Qt::Key_P:           onButtonClicked('^'); break;  // power (x^y)
+        case Qt::Key_R:           onButtonClicked('r'); break;  // nth root
+        case Qt::Key_F:
+        case Qt::Key_Exclam:      onButtonClicked('!'); break;  // factorial
+        case Qt::Key_N:           onButtonClicked('n'); break;  // negate (+/-)
+
+        // memory — Shift+X/Y/Z = write, x/y/z = read
+        case Qt::Key_X:
+            if (event->modifiers() & Qt::ShiftModifier)
+                onButtonClicked('X');  // memory write X
+            else
+                onButtonClicked('x');  // memory read x
+            break;
+        case Qt::Key_Y:
+            if (event->modifiers() & Qt::ShiftModifier)
+                onButtonClicked('Y');  // memory write Y
+            else
+                onButtonClicked('y');  // memory read y
+            break;
+        case Qt::Key_Z:
+            if (event->modifiers() & Qt::ShiftModifier)
+                onButtonClicked('Z');  // memory write Z
+            else
+                onButtonClicked('z');  // memory read z
+            break;
+
         default: break;
     }
 }
