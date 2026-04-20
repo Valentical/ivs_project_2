@@ -210,23 +210,33 @@ void Calculator::unary_operation(char op) {
         apply_operation();
         has_new_number = false;
     }
-    else if (!has_new_number && last_operation == '=' && op == '=') {
-        current_number = last_operand_number;
-        last_operation = previous_operation;
-        has_new_number = true;
-        operation('=');
+    else if (!has_new_number && op == '=') {
+        if (last_operation == '=') {
+            current_number = last_operand_number;
+            last_operation = previous_operation;
+            has_new_number = true;
+            operation('=');
+        }
+        else {
+            current_number = 0;
+            apply_operation();
+        }    
     }
+
 
     if (op == '!') {
         last_operation = '='; 
         result = mat_fac(result);
+        previous_operation = 0;
+        last_operand_number = result;
+        has_new_number = false;
     }
     else
         last_operation = '=';
     
     display_number = format_double(result);
     state = SHOWING_RESULT;
-    current_number = 0;
+    //current_number = 0;
     display_result = "";
 }
 
@@ -294,6 +304,8 @@ void Calculator::clear() {
     display_number = "";
     state = ENTERING_NUMBER;
     has_new_number = false;
+    previous_operation = 0;
+    last_operand_number = 0;
 }
 
 /**
@@ -381,12 +393,12 @@ void Calculator::action(char input) {
         }
     }
     catch (const std::exception& e) {
-        display_number = e.what(); 
-        display_number.push_back('!');
+        display_result = e.what(); 
+        display_result.push_back('!');
         state = SHOWING_RESULT;
 
         current_number = 0;
-        display_result = "ERROR";
+        display_number = "CHYBA!";
         has_new_number = false;
         last_operation = '=';
     }
