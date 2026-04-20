@@ -45,7 +45,7 @@ double mat_mul(const double a, const double b) {
  */
 double mat_div(const double a, const double b) {
     if (b == 0) {
-        throw std::runtime_error("Division by zero");
+        throw std::runtime_error("Nelze dělit nulou");
     }
     else {
         return a / b;
@@ -60,11 +60,8 @@ double mat_div(const double a, const double b) {
  * @throws std::invalid_argument if the base is zero and the exponent is non-positive
  */
 double mat_pow(const double base, const double exp) {
-    if (base == 0 && exp < 0) {
-        throw std::invalid_argument("Zero base with negative exponent");
-    }
     if (base == 0 && exp <= 0) {
-        throw std::invalid_argument("Power with zero base and non-positive exponent");
+        throw std::invalid_argument("Záporná mocnina není definována pro 0");
     }
     return pow(base, exp);
 }
@@ -78,11 +75,11 @@ double mat_pow(const double base, const double exp) {
  */
 double mat_root(const double base, const double exp) {
     if (exp == 0) {
-        throw std::invalid_argument("Root by zero is undefined");
+        throw std::invalid_argument("Nultá odmocnina není definována");
     }
 
     if (base < 0 && fmod(exp, 2.0) == 0) {
-        throw std::invalid_argument("Even root of a negative number");
+        throw std::invalid_argument("Záporné číslo nelze odmocnit sudým číslem");
     }
 
     if (base < 0) {
@@ -101,10 +98,10 @@ double mat_root(const double base, const double exp) {
  */
 double mat_fac(const double a) {
     if (a < 0 || (fmod(a, 1.0) != 0.0)) {
-        throw std::invalid_argument("Factorial requires non-negative integer");
+        throw std::invalid_argument("Faktoriál není definován pro necelá a záporná čísla");
     }
     if (a > 69) {
-        throw std::out_of_range("Result too large");
+        throw std::out_of_range("Překročen maximální rozsah faktoriálu");
     }
 
     if (a == 1 || a == 0) {
@@ -128,7 +125,7 @@ double mat_fac(const double a) {
  */
 double mat_mod(const double a, const double b) {
     if (b == 0) {
-        throw std::invalid_argument("Modulo by zero");
+        throw std::invalid_argument("Modulo nulou není definováno");
     }
     
     return fmod(a,b);
