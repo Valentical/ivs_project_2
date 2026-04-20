@@ -8,7 +8,8 @@
 
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     setWindowTitle("Kamkumačka");
-    setFixedSize(340, 580);
+    setFixedSize(340, 560);
+    setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowCloseButtonHint);
 
     QVBoxLayout *root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -239,12 +240,25 @@ QPushButton *MainWindow::makeButton(const QString &label, char input,
 void MainWindow::onButtonClicked(char input) {
     std::string saved_result = calc.display_result;
 
-    // Před memory write synchronizuj result s current_number
     if ((input == 'X' || input == 'Y' || input == 'Z') && calc.has_new_number) {
         calc.result = calc.current_number;
     }
 
-    calc.action(input);
+    // x² = aktuální číslo ^ 2
+    if (input == 'q') {
+        calc.action('^');
+        calc.action('2');
+        calc.action('=');
+    }
+    // √x = druhá odmocnina = 2 ʸ√x
+    else if (input == 's') {
+        calc.action('r');
+        calc.action('2');
+        calc.action('=');
+    }
+    else {
+        calc.action(input);
+    }
 
     if (input == 'x' || input == 'y' || input == 'z') {
         calc.display_result = saved_result;
