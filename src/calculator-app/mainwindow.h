@@ -12,6 +12,8 @@
 #include <QGridLayout>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QFrame>
+#include <QKeyEvent>
 #include "../calc.h"
 
 class MainWindow : public QWidget {
@@ -19,6 +21,9 @@ class MainWindow : public QWidget {
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
 
 private slots:
     void onButtonClicked(char input);

@@ -93,7 +93,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     });
 
     row2->addWidget(btnMod);
-    row2->addWidget(makeButton("⌫",  127, "util"));
+    row2->addWidget(makeButton("⌫", 127, "util"));
     btnRoot->addLayout(row2);
 
     // Řady 3–5: číslice + operátory (grid)
@@ -216,6 +216,18 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
             font-size: 18px;
             font-weight: 500;
         }
+        QPushButton[style-type="mem-read"] {
+            background-color: #E1F5EE;
+            border: 1px solid #9FE1CB;
+            color: #085041;
+            font-size: 12px;
+        }
+        QPushButton[style-type="mem-write"] {
+            background-color: #E6F1FB;
+            border: 1px solid #B5D4F4;
+            color: #0C447C;
+            font-size: 12px;
+        }
         QPushButton:hover {
             opacity: 0.85;
         }
@@ -244,13 +256,13 @@ void MainWindow::onButtonClicked(char input) {
         calc.result = calc.current_number;
     }
 
-    // x² = aktuální číslo ^ 2
+    // x²
     if (input == 'q') {
         calc.action('^');
         calc.action('2');
         calc.action('=');
     }
-    // √x = druhá odmocnina = 2 ʸ√x
+    // √x
     else if (input == 's') {
         calc.action('r');
         calc.action('2');
@@ -265,6 +277,31 @@ void MainWindow::onButtonClicked(char input) {
     }
 
     updateDisplay();
+}
+
+void MainWindow::keyPressEvent(QKeyEvent *event) {
+    switch (event->key()) {
+        case Qt::Key_0: case Qt::Key_1: case Qt::Key_2:
+        case Qt::Key_3: case Qt::Key_4: case Qt::Key_5:
+        case Qt::Key_6: case Qt::Key_7: case Qt::Key_8:
+        case Qt::Key_9:
+            onButtonClicked('0' + (event->key() - Qt::Key_0));
+            break;
+        case Qt::Key_Plus:      onButtonClicked('+'); break;
+        case Qt::Key_Minus:     onButtonClicked('-'); break;
+        case Qt::Key_Asterisk:  onButtonClicked('*'); break;
+        case Qt::Key_Slash:     onButtonClicked('/'); break;
+        case Qt::Key_Percent:   onButtonClicked('%'); break;
+        case Qt::Key_Return:
+        case Qt::Key_Enter:     onButtonClicked('='); break;
+        case Qt::Key_Backspace: onButtonClicked(127); break;
+        case Qt::Key_Delete:
+        case Qt::Key_Escape:    onButtonClicked('c'); break;
+        case Qt::Key_Comma:
+        case Qt::Key_Period:    onButtonClicked('.'); break;
+        case Qt::Key_Exclam:    onButtonClicked('!'); break;
+        default: break;
+    }
 }
 
 void MainWindow::updateDisplay() {
