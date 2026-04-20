@@ -1,5 +1,6 @@
 /**
  * @file mainwindow.h
+ * @author Matouš Pekař (xpekarm00)
  * @brief Main window of the calculator
  */
 

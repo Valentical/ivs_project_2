@@ -1,5 +1,6 @@
 /**
  * @file main.cpp
+ * @author Matouš Pekař (xpekarm00)
  * @brief Qt entry point
  */
 

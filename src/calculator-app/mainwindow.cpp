@@ -1,5 +1,6 @@
 /**
  * @file mainwindow.cpp
+ * @author Matouš Pekař (xpekarm00)
  * @brief Main window implementation
  */
 
@@ -72,7 +73,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     row2->addWidget(makeButton("C",   'c', "clear"));
     row2->addWidget(makeButton("+/−", 'n', "util"));
 
-    // % tlačítko s malým "mod" textem
+    // %mod
     QPushButton *btnMod = new QPushButton();
     btnMod->setProperty("style-type", "util");
     QVBoxLayout *modLayout = new QVBoxLayout(btnMod);
