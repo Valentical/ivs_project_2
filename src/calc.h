@@ -33,9 +33,9 @@ public:
     std::string display_number = "";
     const double SCIENCE_UPPER_THRESHOLD = 1e10;
     const double SCIENCE_LOWER_THRESHOLD = 1e-6;
-    const char SCIENCE_PRECISION = 6;
-    const char FIXED_PRECISION = 10;
-    const char DISPLAY_LENGHT = 20;
+    const unsigned char SCIENCE_PRECISION = 6;
+    const unsigned char FIXED_PRECISION = 10;
+    const unsigned char DISPLAY_LENGHT = 12;
 
     std::unordered_map<char, double> mem;
 
