@@ -15,7 +15,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
 
-    // --- Displej ---
+    // --- Display ---
     QWidget *displayWidget = new QWidget();
     displayWidget->setObjectName("display");
     QVBoxLayout *displayLayout = new QVBoxLayout(displayWidget);
@@ -34,13 +34,13 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     displayLayout->addWidget(display_number);
     root->addWidget(displayWidget);
 
-    // --- Tlačítka ---
+    // --- Buttons ---
     QWidget *btnWidget = new QWidget();
     QVBoxLayout *btnRoot = new QVBoxLayout(btnWidget);
     btnRoot->setContentsMargins(10, 10, 10, 10);
     btnRoot->setSpacing(7);
 
-    // Řada mem: X Y Z x y z
+    // Row mem: X Y Z x y z
     QHBoxLayout *rowMem = new QHBoxLayout();
     rowMem->setSpacing(7);
     rowMem->addWidget(makeButton("X", 'X', "mem-write"));
@@ -51,14 +51,14 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     rowMem->addWidget(makeButton("z", 'z', "mem-read"));
     btnRoot->addLayout(rowMem);
 
-    // Dělič
+    // Divider
     QFrame *divider = new QFrame();
     divider->setFrameShape(QFrame::HLine);
     divider->setStyleSheet("color: #D3D1C7;");
     divider->setFixedHeight(1);
     btnRoot->addWidget(divider);
 
-    // Řada 1: x², √x, xʸ, ʸ√x, n!
+    // Row 1: x², √x, xʸ, ʸ√x, n!
     QHBoxLayout *row1 = new QHBoxLayout();
     row1->setSpacing(7);
     row1->addWidget(makeButton("x²",  'q', "fn"));
@@ -68,7 +68,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     row1->addWidget(makeButton("n!",  '!', "fn"));
     btnRoot->addLayout(row1);
 
-    // Řada 2: C, +/−, %mod, ⌫
+    // Row 2: C, +/−, %mod, ⌫
     QHBoxLayout *row2 = new QHBoxLayout();
     row2->setSpacing(7);
     row2->addWidget(makeButton("C",   'c', "clear"));
@@ -96,7 +96,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     row2->addWidget(makeButton("⌫", 127, "util"));
     btnRoot->addLayout(row2);
 
-    // Řady 3–5: číslice + operátory (grid)
+    // Row 3–5: nums + basic math operators (grid)
     struct BtnDef { QString label; char input; QString style; };
 
     QGridLayout *grid = new QGridLayout();
@@ -119,7 +119,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
 
     btnRoot->addLayout(grid);
 
-    // Řada 6: 0 (wide), ',', +
+    // Row 6: 0 (wide), ',', +
     QHBoxLayout *row6 = new QHBoxLayout();
     row6->setSpacing(7);
     QPushButton *btn0 = makeButton("0", '0', "digit");
@@ -129,7 +129,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     row6->addWidget(makeButton("+", '+', "op"),    1);
     btnRoot->addLayout(row6);
 
-    // Řada 7: = (full width)
+    // Row 7: = (full width)
     QPushButton *btnEq = makeButton("=", '=', "equals");
     btnEq->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     btnRoot->addWidget(btnEq);
