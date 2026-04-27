@@ -33,6 +33,9 @@ private:
 
     QLabel *display_number;
     QLabel *display_operation;
+    QPushButton *btnMemX;
+    QPushButton *btnMemY;
+    QPushButton *btnMemZ;
 
     QPushButton *makeButton(const QString &label, char input,
                             const QString &style = "digit");

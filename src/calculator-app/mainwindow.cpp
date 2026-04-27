@@ -44,9 +44,38 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     // Row mem: X Y Z x y z
     QHBoxLayout *rowMem = new QHBoxLayout();
     rowMem->setSpacing(7);
-    rowMem->addWidget(makeButton("X", 'X', "mem-write"));
-    rowMem->addWidget(makeButton("Y", 'Y', "mem-write"));
-    rowMem->addWidget(makeButton("Z", 'Z', "mem-write"));
+
+    auto makeMemButton = [&](const QString &label, char input) -> QPushButton* {
+        QPushButton *btn = new QPushButton();
+        btn->setProperty("style-type", "mem-write");
+        btn->setLayout(new QGridLayout());
+
+        QGridLayout *l = qobject_cast<QGridLayout*>(btn->layout());
+        l->setContentsMargins(4, 4, 4, 4);
+
+         QLabel *dot = new QLabel("●");
+        dot->setObjectName("memDot");
+        dot->setVisible(false);
+        dot->setStyleSheet("font-size: 8px; color: #0C447C; background: transparent; margin-left: 2px;");
+        l->addWidget(dot, 0, 0, Qt::AlignTop | Qt::AlignLeft);
+
+        QLabel *lbl = new QLabel(label);
+        lbl->setAlignment(Qt::AlignCenter);
+        lbl->setStyleSheet("font-size: 12px; color: #0C447C; background: transparent;");
+        l->addWidget(lbl, 0, 0, Qt::AlignCenter);
+
+        connect(btn, &QPushButton::clicked, this, [this, input]() {
+            onButtonClicked(input);
+        });
+        return btn;
+    };
+
+    btnMemX = makeMemButton("X", 'X');
+    btnMemY = makeMemButton("Y", 'Y');
+    btnMemZ = makeMemButton("Z", 'Z');
+    rowMem->addWidget(btnMemX);
+    rowMem->addWidget(btnMemY);
+    rowMem->addWidget(btnMemZ);
     rowMem->addWidget(makeButton("x", 'x', "mem-read"));
     rowMem->addWidget(makeButton("y", 'y', "mem-read"));
     rowMem->addWidget(makeButton("z", 'z', "mem-read"));
@@ -179,6 +208,11 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
             font-weight: 500;
             color: #2C2C2A;
             min-height: 42px;
+        }
+        QLabel#memIndicator {
+            font-size: 16px;
+            color: #0C447C;
+            min-height: 0px;
         }
         QPushButton {
             border-radius: 8px;
@@ -316,6 +350,21 @@ void MainWindow::onButtonClicked(char input) {
     if (input == 'x' || input == 'y' || input == 'z') {
         calc.display_result = saved_result;
     }
+
+    auto updateMemBtn = [](QPushButton *btn, bool filled) {
+        QGridLayout *l = qobject_cast<QGridLayout*>(btn->layout());
+        if (l) {
+            for (int i = 0; i < l->count(); i++) {
+                QLabel *lbl = qobject_cast<QLabel*>(l->itemAt(i)->widget());
+                if (lbl && lbl->objectName() == "memDot")
+                    lbl->setVisible(filled);
+            }
+        }
+    };
+
+    updateMemBtn(btnMemX, calc.mem.count('x') && calc.mem.at('x') != 0);
+    updateMemBtn(btnMemY, calc.mem.count('y') && calc.mem.at('y') != 0);
+    updateMemBtn(btnMemZ, calc.mem.count('z') && calc.mem.at('z') != 0);
 
     updateDisplay();
 }
