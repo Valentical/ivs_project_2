@@ -5,10 +5,11 @@
  */
 
 #include "mainwindow.h"
+#include "helpdialog.h"
 
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     setWindowTitle("Kamkumačka");
-    setFixedSize(340, 560);
+    setFixedSize(340, 575);
     setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowCloseButtonHint);
 
     QVBoxLayout *root = new QVBoxLayout(this);
@@ -137,11 +138,25 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     root->addWidget(btnWidget);
 
     // --- Footer ---
+    QWidget *footerWidget = new QWidget();
+    QVBoxLayout *footerLayout = new QVBoxLayout(footerWidget);
+    footerLayout->setContentsMargins(0, 2, 0, 2);
+    footerLayout->setSpacing(0);
+
+    QPushButton *helpBtn = new QPushButton("? nápověda");
+    helpBtn->setObjectName("helpBtn");
+    connect(helpBtn, &QPushButton::clicked, this, [this]() {
+        HelpDialog dialog(this);
+        dialog.exec();
+    });
+
     QLabel *footer = new QLabel("© 2026 KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek");
-    footer->setAlignment(Qt::AlignCenter);
     footer->setObjectName("footer");
-    footer->setFixedHeight(18);
-    root->addWidget(footer);
+    footer->setAlignment(Qt::AlignCenter);
+
+    footerLayout->addWidget(helpBtn);
+    footerLayout->addWidget(footer);
+    root->addWidget(footerWidget);
 
     // --- Stylesheet ---
     setStyleSheet(R"(
@@ -250,6 +265,17 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
             font-size: 10px;
             color: #B4B2A9;
             padding: 1px 0;
+        }
+        QPushButton#helpBtn {
+            border: none;
+            background: transparent;
+            color: #B4B2A9;
+            font-size: 10px;
+            min-height: 0px;
+            padding: 0;
+        }
+        QPushButton#helpBtn:hover {
+            color: #888780;
         }
     )");
 }

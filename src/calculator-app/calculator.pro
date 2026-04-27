@@ -6,9 +6,11 @@ TEMPLATE  = app
 
 SOURCES  += main.cpp \
             mainwindow.cpp \
+            helpdialog.cpp \
             ../calc.cpp \
             ../matlib.cpp
 
 HEADERS  += mainwindow.h \
-            calc.h \
+            helpdialog.h \
+            ../calc.h \
             ../matlib.h
