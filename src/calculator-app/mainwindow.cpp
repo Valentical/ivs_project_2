@@ -6,6 +6,7 @@
 
 #include "mainwindow.h"
 #include "helpdialog.h"
+#include <QFile>
 
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     setWindowTitle("Kamkumačka");
@@ -188,130 +189,9 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     root->addWidget(footerWidget);
 
     // --- Stylesheet ---
-    setStyleSheet(R"(
-        QWidget {
-            font-family: sans-serif;
-            font-size: 15px;
-        }
-        QWidget#display {
-            background-color: #F1EFE8;
-            border-bottom: 1px solid #D3D1C7;
-            border-top: 1px solid #D3D1C7;
-        }
-        QLabel#displayOperation {
-            font-size: 11px;
-            color: #888780;
-            min-height: 16px;
-        }
-        QLabel#displayNumber {
-            font-size: 34px;
-            font-weight: 500;
-            color: #2C2C2A;
-            min-height: 42px;
-        }
-        QLabel#memIndicator {
-            font-size: 16px;
-            color: #0C447C;
-            min-height: 0px;
-        }
-        QPushButton {
-            border-radius: 8px;
-            min-height: 44px;
-            font-size: 15px;
-        }
-        QPushButton[style-type="mem-read"] {
-            background-color: #E1F5EE;
-            border: 1px solid #9FE1CB;
-            color: #085041;
-            font-size: 12px;
-        }
-        QPushButton[style-type="mem-write"] {
-            background-color: #E6F1FB;
-            border: 1px solid #B5D4F4;
-            color: #0C447C;
-            font-size: 12px;
-        }
-        QPushButton[style-type="digit"] {
-            background-color: #FFFFFF;
-            border: 1px solid #D3D1C7;
-            color: #2C2C2A;
-        }
-        QPushButton[style-type="op"] {
-            background-color: #F1EFE8;
-            border: 1px solid #B4B2A9;
-            color: #2C2C2A;
-            font-size: 17px;
-        }
-        QPushButton[style-type="fn"] {
-            background-color: #F1EFE8;
-            border: 1px solid #B4B2A9;
-            color: #5F5E5A;
-            font-size: 12px;
-        }
-        QPushButton[style-type="util"] {
-            background-color: #F1EFE8;
-            border: 1px solid #B4B2A9;
-            color: #5F5E5A;
-        }
-        QPushButton[style-type="clear"] {
-            background-color: #FCEBEB;
-            border: 1px solid #F7C1C1;
-            color: #A32D2D;
-        }
-        QPushButton[style-type="equals"] {
-            background-color: #2C2C2A;
-            border: none;
-            color: #F1EFE8;
-            font-size: 18px;
-            font-weight: 500;
-        }
-        QPushButton[style-type="mem-read"] {
-            background-color: #E1F5EE;
-            border: 1px solid #9FE1CB;
-            color: #085041;
-            font-size: 12px;
-        }
-        QPushButton[style-type="mem-write"] {
-            background-color: #E6F1FB;
-            border: 1px solid #B5D4F4;
-            color: #0C447C;
-            font-size: 12px;
-        }
-        QPushButton:hover {
-            opacity: 0.85;
-        }
-        QPushButton:pressed {
-            background-color: #D3D1C7;
-        }
-        QPushButton[style-type="mem-read"]:pressed {
-            background-color: #9FE1CB;
-        }
-        QPushButton[style-type="mem-write"]:pressed {
-            background-color: #B5D4F4;
-        }
-        QPushButton[style-type="clear"]:pressed {
-            background-color: #F09595;
-        }
-        QPushButton[style-type="equals"]:pressed {
-            background-color: #444441;
-        }
-        QLabel#footer {
-            font-size: 10px;
-            color: #B4B2A9;
-            padding: 1px 0;
-        }
-        QPushButton#helpBtn {
-            border: none;
-            background: transparent;
-            color: #B4B2A9;
-            font-size: 10px;
-            min-height: 0px;
-            padding: 0;
-        }
-        QPushButton#helpBtn:hover {
-            color: #888780;
-        }
-    )");
+    QFile styleFile(":/style.qss");
+    styleFile.open(QFile::ReadOnly);
+    setStyleSheet(styleFile.readAll());
 }
 
 QPushButton *MainWindow::makeButton(const QString &label, char input,

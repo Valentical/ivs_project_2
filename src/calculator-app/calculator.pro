@@ -14,3 +14,5 @@ HEADERS  += mainwindow.h \
             helpdialog.h \
             ../calc.h \
             ../matlib.h
+
+RESOURCES += resources.qrc
