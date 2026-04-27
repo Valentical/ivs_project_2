@@ -13,6 +13,8 @@ TEST_BIN   = run_tests
 STDDEV_BIN = stddev
 # Qt source directory
 QT_SRC     = calculator-app
+# Qt build directory
+QT_BUILD   = $(QT_SRC)/build
 # qmake binary
 QMAKE      = qmake6
 
@@ -50,11 +52,12 @@ run: $(EXECUTABLE)
 
 # Build Qt GUI calculator
 qt: $(QT_SRC)/calculator.pro
-	cd $(QT_SRC) && $(QMAKE) calculator.pro && $(MAKE)
+	mkdir -p $(QT_BUILD)
+	cd $(QT_BUILD) && $(QMAKE) ../calculator.pro && $(MAKE)
 
 # Run the Qt GUI calculator
 run-qt: qt
-	./$(QT_SRC)/release/calculator || ./$(QT_SRC)/calculator
+	./$(QT_BUILD)/calculator
 
 # Generate documentation
 doc:
@@ -67,9 +70,14 @@ pack:
 # Remove generated files
 clean:
 	rm -f *.o $(EXECUTABLE) $(TEST_BIN) $(STDDEV_BIN)
-	rm -rf $(QT_SRC)/debug $(QT_SRC)/release
+	rm -rf $(QT_BUILD)
+	rm -f $(QT_SRC)/*.o
+	rm -f $(QT_SRC)/calculator
+	rm -f $(QT_SRC)/moc_*.cpp $(QT_SRC)/moc_*.o
+	rm -f $(QT_SRC)/qrc_*.cpp $(QT_SRC)/qrc_*.o
+	rm -f $(QT_SRC)/moc_predefs.h
 	rm -f $(QT_SRC)/Makefile $(QT_SRC)/Makefile.Debug $(QT_SRC)/Makefile.Release
-	rm -f $(QT_SRC)/moc_*.cpp $(QT_SRC)/ui_*.h $(QT_SRC)/.qmake.stash
+	rm -f $(QT_SRC)/.qmake.stash
 
 # Print usage information
 help:

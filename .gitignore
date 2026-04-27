@@ -51,19 +51,8 @@ src/latex/
 *.creator.user
 *.qmlproject.user
 *.user.*
-Makefile.Debug
-Makefile.Release
-moc_*.cpp
-moc_*.h
-ui_*.h
-qrc_*.cpp
-.qmake.stash
-debug/
-release/
-build/
-object_script.*
 src/calculator-app/Makefile
-src/calculator-app/calculator
+src/calculator-app/build/
 
 # VSCode
 .vscode/
