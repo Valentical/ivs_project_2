@@ -8,6 +8,10 @@
 #include "helpdialog.h"
 #include <QFile>
 
+/**
+ * @brief Constructs the main window, initializes UI components and loads stylesheet.
+ * @param parent Parent widget, nullptr if top-level window.
+ */
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     setWindowTitle("Kamkumačka");
     setFixedSize(340, 575);
@@ -194,6 +198,13 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     setStyleSheet(styleFile.readAll());
 }
 
+/**
+ * @brief Creates a styled QPushButton connected to onButtonClicked.
+ * @param label Text shown on the button.
+ * @param input Character sent to onButtonClicked on click.
+ * @param style Style type property used for QSS styling.
+ * @return Pointer to the created QPushButton.
+ */
 QPushButton *MainWindow::makeButton(const QString &label, char input,
                                     const QString &style) {
     QPushButton *btn = new QPushButton(label);
@@ -204,6 +215,15 @@ QPushButton *MainWindow::makeButton(const QString &label, char input,
     return btn;
 }
 
+/**
+ * @brief Handles button click and updates calculator state.
+ *
+ * Processes input character, handles special cases for memory write
+ * synchronization, x² and √x shortcuts, memory read display fix,
+ * and updates memory fill indicators.
+ *
+ * @param input Character representing the button action.
+ */
 void MainWindow::onButtonClicked(char input) {
     std::string saved_result = calc.display_result;
 
@@ -249,6 +269,14 @@ void MainWindow::onButtonClicked(char input) {
     updateDisplay();
 }
 
+/**
+ * @brief Handles keyboard input and maps keys to calculator actions.
+ *
+ * Maps keyboard keys to corresponding calculator operations.
+ * Shift+X/Y/Z writes to memory, X/Y/Z reads from memory.
+ *
+ * @param event Keyboard event from Qt.
+ */
 void MainWindow::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
         // digits 0-9
@@ -313,6 +341,12 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
     }
 }
 
+/**
+ * @brief Updates both display labels from calculator state.
+ *
+ * Reads display_result and display_number from the Calculator
+ * instance and updates the Qt labels accordingly.
+ */
 void MainWindow::updateDisplay() {
     display_operation->setText(QString::fromStdString(calc.display_result));
     display_number->setText(QString::fromStdString(calc.display_number.empty() ? "0" : calc.display_number));
