@@ -351,31 +351,37 @@ void MainWindow::updateDisplay() {
     display_operation->setText(QString::fromStdString(calc.display_result));
 
     std::string numStr = calc.display_number.empty() ? "0" : calc.display_number;
+    QString displayed;
 
-    // Formátování s mezerami
-    QString s = QString::fromStdString(numStr);
-    int dotPos = s.indexOf(',');
-    QString intPart = (dotPos == -1) ? s : s.left(dotPos);
-    QString decPart = (dotPos == -1) ? "" : s.mid(dotPos);
-    bool negative = intPart.startsWith('-');
-    if (negative) intPart.remove(0, 1);
-    for (int i = intPart.length() - 3; i > 0; i -= 3)
-        intPart.insert(i, ' ');
-    if (negative) intPart.prepend('-');
-    QString displayed = intPart + decPart;
+    // Not formating for errors
+    if (calc.state == SHOWING_RESULT && calc.last_operation == '=' &&
+        calc.display_number == "CHYBA!") {
+        displayed = QString::fromStdString(numStr);
+    } else {
+        // Formating numbers
+        QString s = QString::fromStdString(numStr);
+        int dotPos = s.indexOf(',');
+        QString intPart = (dotPos == -1) ? s : s.left(dotPos);
+        QString decPart = (dotPos == -1) ? "" : s.mid(dotPos);
+        bool negative = intPart.startsWith('-');
+        if (negative) intPart.remove(0, 1);
+        for (int i = intPart.length() - 3; i > 0; i -= 3)
+            intPart.insert(i, ' ');
+        if (negative) intPart.prepend('-');
+        displayed = intPart + decPart;
+    }
 
     display_number->setText(displayed);
 
-    // Dynamic font size 
+    // Dynamic font size
     int len = displayed.length();
     int fontSize;
     if (len <= 14)      fontSize = 34;
     else if (len <= 19) fontSize = 26;
-    else                fontSize = 19;
+    else                fontSize = 20;
 
     display_number->setStyleSheet(
         QString("font-size: %1px; font-weight: 500; color: #2C2C2A; min-height: 42px;")
             .arg(fontSize)
     );
-
 }
