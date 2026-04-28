@@ -7,6 +7,7 @@
 #include "mainwindow.h"
 #include "helpdialog.h"
 #include <QFile>
+#include <QDebug>
 
 /**
  * @brief Constructs the main window, initializes UI components and loads stylesheet.
@@ -249,6 +250,8 @@ void MainWindow::onButtonClicked(char input) {
 
     if (input == 'x' || input == 'y' || input == 'z') {
         calc.display_result = saved_result;
+        std::string &dn = calc.display_number;
+        dn.erase(std::remove(dn.begin(), dn.end(), ' '), dn.end());
     }
 
     auto updateMemBtn = [](QPushButton *btn, bool filled) {
@@ -348,17 +351,18 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
  * instance and updates the Qt labels accordingly.
  */
 void MainWindow::updateDisplay() {
+
+    qDebug() << "display_number:" << QString::fromStdString(calc.display_number);
+    qDebug() << "state:" << calc.state;
+    
     display_operation->setText(QString::fromStdString(calc.display_result));
 
     std::string numStr = calc.display_number.empty() ? "0" : calc.display_number;
     QString displayed;
 
-    // Not formating for errors
-    if (calc.state == SHOWING_RESULT && calc.last_operation == '=' &&
-        calc.display_number == "CHYBA!") {
+    if (calc.display_number == "CHYBA!") {
         displayed = QString::fromStdString(numStr);
-    } else {
-        // Formating numbers
+    } else if (calc.state == ENTERING_NUMBER) {
         QString s = QString::fromStdString(numStr);
         int dotPos = s.indexOf(',');
         QString intPart = (dotPos == -1) ? s : s.left(dotPos);
@@ -369,6 +373,8 @@ void MainWindow::updateDisplay() {
             intPart.insert(i, ' ');
         if (negative) intPart.prepend('-');
         displayed = intPart + decPart;
+    } else {
+        displayed = QString::fromStdString(numStr);
     }
 
     display_number->setText(displayed);
