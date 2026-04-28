@@ -349,5 +349,22 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
  */
 void MainWindow::updateDisplay() {
     display_operation->setText(QString::fromStdString(calc.display_result));
-    display_number->setText(QString::fromStdString(calc.display_number.empty() ? "0" : calc.display_number));
+
+    std::string numStr = calc.display_number.empty() ? "0" : calc.display_number;
+
+    // Přidej mezery jako oddělovač tisíců pouze pro zobrazení
+    QString s = QString::fromStdString(numStr);
+    int dotPos = s.indexOf(',');
+    QString intPart = (dotPos == -1) ? s : s.left(dotPos);
+    QString decPart = (dotPos == -1) ? "" : s.mid(dotPos);
+
+    bool negative = intPart.startsWith('-');
+    if (negative) intPart.remove(0, 1);
+
+    for (int i = intPart.length() - 3; i > 0; i -= 3)
+        intPart.insert(i, ' ');
+
+    if (negative) intPart.prepend('-');
+
+    display_number->setText(intPart + decPart);
 }

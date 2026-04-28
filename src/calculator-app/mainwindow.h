@@ -14,6 +14,7 @@
 #include <QHBoxLayout>
 #include <QFrame>
 #include <QKeyEvent>
+#include <QString>
 #include "../calc.h"
 
 class MainWindow : public QWidget {

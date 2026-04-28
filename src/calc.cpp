@@ -121,6 +121,28 @@ void Calculator::enter_number(char input) {
 }
 
 /**
+ * @brief Adds thousand separators (spaces) to the integer part of a number string.
+ *
+ * @param formatted Number string, possibly with comma as decimal separator.
+ * @return Formatted string with spaces every 3 digits in the integer part.
+ */
+static std::string addThousandsSeparator(const std::string &formatted) {
+    int dotPos = formatted.find(',');
+    std::string intPart = (dotPos == -1) ? formatted : formatted.substr(0, dotPos);
+    std::string decPart = (dotPos == -1) ? "" : formatted.substr(dotPos);
+
+    bool negative = !intPart.empty() && intPart[0] == '-';
+    if (negative) intPart.erase(0, 1);
+
+    for (int i = (int)intPart.length() - 3; i > 0; i -= 3)
+        intPart.insert(i, " ");
+
+    if (negative) intPart.insert(0, "-");
+
+    return intPart + decPart;
+}
+
+/**
  * @brief Convert double to formatted string.
  *
  * Uses fixed or scientific notation depending on number size.
@@ -156,7 +178,7 @@ std::string Calculator::format_double(double result) {
         }
     }
 
-    return formatted;
+    return addThousandsSeparator(formatted);
 }
 
 /**

@@ -1,6 +1,6 @@
 QT       += core gui widgets
 CONFIG   += c++17
-DEFINES += QT_BUILD
+DEFINES  += QT_BUILD
 TARGET    = calculator
 TEMPLATE  = app
 
