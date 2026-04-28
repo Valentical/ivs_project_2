@@ -35,7 +35,7 @@ public:
     const double SCIENCE_LOWER_THRESHOLD = 1e-6;
     const unsigned char SCIENCE_PRECISION = 6;
     const unsigned char FIXED_PRECISION = 10;
-    const unsigned char DISPLAY_LENGHT = 12;
+    const unsigned char DISPLAY_LENGHT = 20;
 
     std::unordered_map<char, double> mem;
 
