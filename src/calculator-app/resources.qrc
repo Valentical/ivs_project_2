@@ -1,5 +1,6 @@
 <RCC>
     <qresource>
-        <file>style.qss</file>
+        <file>styles/mainwindow.qss</file>
+        <file>styles/helpdialog.qss</file>
     </qresource>
 </RCC>

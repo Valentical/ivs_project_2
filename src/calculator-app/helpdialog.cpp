@@ -11,6 +11,7 @@
 #include <QScrollArea>
 #include <QPushButton>
 #include <QFrame>
+#include <QFile>
 
 HelpDialog::HelpDialog(QWidget *parent) : QDialog(parent) {
     setWindowTitle("Nápověda — Kamkumačka");
@@ -44,7 +45,6 @@ HelpDialog::HelpDialog(QWidget *parent) : QDialog(parent) {
     contentLayout->setContentsMargins(16, 12, 16, 12);
     contentLayout->setSpacing(16);
 
-    // Helper lambda pro sekci
     auto addSection = [&](const QString &heading, const QList<QPair<QString,QString>> &rows) {
         QLabel *sectionLabel = new QLabel(heading);
         sectionLabel->setObjectName("sectionHeading");
@@ -80,39 +80,40 @@ HelpDialog::HelpDialog(QWidget *parent) : QDialog(parent) {
     };
 
     addSection("Základní operace", {
-        {"0 – 9",           "Zadání čísla"},
-        {"+ - * /",         "Sčítání, odčítání, násobení, dělení"},
-        {"Enter / Return",  "Výpočet výsledku (=)"},
-        {", nebo .",        "Desetinná čárka"},
-        {"Backspace",       "Smazání posledního znaku"},
-        {"Delete / Esc",    "Vymazání (C)"},
-        {"C",               "Vymazání (C)"},
+        {"0 – 9",          "Zadání čísla"},
+        {"+ - * /",        "Sčítání, odčítání, násobení, dělení"},
+        {"Enter / Return", "Výpočet výsledku (=)"},
+        {", nebo .",       "Desetinná čárka"},
+        {"Backspace",      "Smazání posledního znaku"},
+        {"Delete / C",     "Vymazání (C)"},
+        {"Esc",            "Zavření aplikace"},
+        {"F1",             "Otevření nápovědy"},
     });
 
     addSection("Pokročilé operace", {
-        {"^ nebo P",        "Obecná mocnina (xʸ)"},
-        {"R",               "Obecná odmocnina (ʸ√x)"},
-        {"F nebo !",        "Faktoriál (n!)"},
-        {"N",               "Negace (+/−)"},
-        {"% ",              "Modulo"},
+        {"^ nebo P",  "Obecná mocnina (xʸ)"},
+        {"R",         "Obecná odmocnina (ʸ√x)"},
+        {"F nebo !",  "Faktoriál (n!)"},
+        {"N",         "Negace (+/−)"},
+        {"%",         "Modulo"},
     });
 
     addSection("Paměť", {
-        {"Shift+X / X",     "Uložení do paměti X / Načtení z paměti x"},
-        {"Shift+Y / Y",     "Uložení do paměti Y / Načtení z paměti y"},
-        {"Shift+Z / Z",     "Uložení do paměti Z / Načtení z paměti z"},
+        {"Shift+X / X", "Uložení do paměti X / Načtení z paměti x"},
+        {"Shift+Y / Y", "Uložení do paměti Y / Načtení z paměti y"},
+        {"Shift+Z / Z", "Uložení do paměti Z / Načtení z paměti z"},
     });
 
     addSection("Displej", {
-        {"Horní řádek",     "Aktuální operace a mezivýsledek"},
-        {"Dolní řádek",     "Zadávané číslo nebo výsledek"},
+        {"Horní řádek", "Aktuální operace a mezivýsledek"},
+        {"Dolní řádek", "Zadávané číslo nebo výsledek"},
     });
 
     contentLayout->addStretch();
     scroll->setWidget(content);
     root->addWidget(scroll);
 
-    // --- Footer s tlačítkem ---
+    // --- Footer ---
     QFrame *footerDiv = new QFrame();
     footerDiv->setFrameShape(QFrame::HLine);
     footerDiv->setObjectName("footerDiv");
@@ -129,54 +130,7 @@ HelpDialog::HelpDialog(QWidget *parent) : QDialog(parent) {
     root->addWidget(footer);
 
     // --- Stylesheet ---
-    setStyleSheet(R"(
-        QDialog {
-            font-family: sans-serif;
-        }
-        QWidget#header {
-            background-color: #F1EFE8;
-            border-bottom: 1px solid #D3D1C7;
-        }
-        QLabel#helpTitle {
-            font-size: 16px;
-            font-weight: 500;
-            color: #2C2C2A;
-        }
-        QLabel#helpSubtitle {
-            font-size: 11px;
-            color: #888780;
-        }
-        QLabel#sectionHeading {
-            font-size: 11px;
-            font-weight: 500;
-            color: #888780;
-            letter-spacing: 0.05em;
-        }
-        QLabel#keyLabel {
-            font-family: monospace;
-            font-size: 13px;
-            color: #2C2C2A;
-        }
-        QLabel#descLabel {
-            font-size: 13px;
-            color: #5F5E5A;
-        }
-        QWidget#rowAlt {
-            background-color: #F8F7F3;
-        }
-        QFrame#footerDiv {
-            color: #D3D1C7;
-        }
-        QPushButton#closeBtn {
-            padding: 6px 20px;
-            border-radius: 8px;
-            border: 1px solid #B4B2A9;
-            background-color: #F1EFE8;
-            color: #2C2C2A;
-            font-size: 13px;
-        }
-        QPushButton#closeBtn:pressed {
-            background-color: #D3D1C7;
-        }
-    )");
+    QFile styleFile(":/styles/helpdialog.qss");
+    styleFile.open(QFile::ReadOnly);
+    setStyleSheet(styleFile.readAll());
 }

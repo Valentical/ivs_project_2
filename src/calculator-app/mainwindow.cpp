@@ -7,7 +7,7 @@
 #include "mainwindow.h"
 #include "helpdialog.h"
 #include <QFile>
-#include <QDebug>
+#include <QApplication>
 
 /**
  * @brief Constructs the main window, initializes UI components and loads stylesheet.
@@ -194,7 +194,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     root->addWidget(footerWidget);
 
     // --- Stylesheet ---
-    QFile styleFile(":/style.qss");
+    QFile styleFile(":/styles/mainwindow.qss");
     styleFile.open(QFile::ReadOnly);
     setStyleSheet(styleFile.readAll());
 }
@@ -306,7 +306,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
 
         // clear
         case Qt::Key_Delete:
-        case Qt::Key_Escape:    onButtonClicked('c'); break;
+        case Qt::Key_C:         onButtonClicked('c'); break;
 
         // decimal separator
         case Qt::Key_Comma:
@@ -319,6 +319,16 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
         case Qt::Key_F:
         case Qt::Key_Exclam:      onButtonClicked('!'); break;  // factorial
         case Qt::Key_N:           onButtonClicked('n'); break;  // negate (+/-)
+
+        // close application
+        case Qt::Key_Escape:    QApplication::quit(); break;
+
+        // help dialog
+        case Qt::Key_F1: {
+            HelpDialog dialog(this);
+            dialog.exec();
+            break;
+        }
 
         // memory — Shift+X/Y/Z = write, x/y/z = read
         case Qt::Key_X:
@@ -351,9 +361,6 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
  * instance and updates the Qt labels accordingly.
  */
 void MainWindow::updateDisplay() {
-
-    qDebug() << "display_number:" << QString::fromStdString(calc.display_number);
-    qDebug() << "state:" << calc.state;
     
     display_operation->setText(QString::fromStdString(calc.display_result));
 
