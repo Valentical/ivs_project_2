@@ -13,6 +13,11 @@
 #include <QFrame>
 #include <QFile>
 
+/**
+ * @brief Constructs the help dialog, builds the UI layout,
+ *        populates keyboard shortcut sections, and loads the stylesheet.
+ * @param parent Parent widget, nullptr if top-level window.
+ */
 HelpDialog::HelpDialog(QWidget *parent) : QDialog(parent) {
     setWindowTitle("Nápověda — Kamkumačka");
     setFixedSize(340, 480);
