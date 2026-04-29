@@ -1,24 +1,55 @@
 QDialog {
     font-family: sans-serif;
+    background-color: #F5F5F5;
 }
 QWidget#header {
-    background-color: #F1EFE8;
-    border-bottom: 1px solid #D3D1C7;
+    background-color: #C4D2E6;
+    border-bottom: 1px solid #A8BAD4;
 }
 QLabel#helpTitle {
     font-size: 16px;
     font-weight: 500;
+    color: #1A3A5C;
+}
+
+QLabel#keyLabel {
+    font-family: monospace;
+    font-size: 13px;
     color: #2C2C2A;
+    background-color: transparent;
+}
+QLabel#descLabel {
+    font-size: 13px;
+    color: #5F5E5A;
+    background-color: transparent;
+}
+
+QScrollArea {
+    background-color: #F5F5F5;
+}
+QScrollArea > QWidget > QWidget {
+    background-color: #F5F5F5;
 }
 QLabel#helpSubtitle {
     font-size: 11px;
-    color: #888780;
+    color: #3A5A7C;
 }
 QLabel#sectionHeading {
     font-size: 11px;
     font-weight: 500;
     color: #888780;
     letter-spacing: 0.05em;
+}
+QLabel#helpTitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1A3A5C;
+    background-color: transparent;
+}
+QLabel#helpSubtitle {
+    font-size: 11px;
+    color: #3A5A7C;
+    background-color: transparent;
 }
 QLabel#keyLabel {
     font-family: monospace;
@@ -30,7 +61,7 @@ QLabel#descLabel {
     color: #5F5E5A;
 }
 QWidget#rowAlt {
-    background-color: #F8F7F3;
+    background-color: #C4D2E6;
 }
 QFrame#footerDiv {
     color: #D3D1C7;
@@ -38,11 +69,35 @@ QFrame#footerDiv {
 QPushButton#closeBtn {
     padding: 6px 20px;
     border-radius: 8px;
-    border: 1px solid #B4B2A9;
-    background-color: #F1EFE8;
-    color: #2C2C2A;
+    border: 1px solid #A8BAD4;
+    background-color: #C4D2E6;
+    color: #1A3A5C;
     font-size: 13px;
 }
 QPushButton#closeBtn:pressed {
-    background-color: #D3D1C7;
+    background-color: #A8BAD4;
+    border: 1px solid #8AAAC8;
+}
+
+/* Custom scrollbar */
+QScrollArea QScrollBar:vertical {
+    width: 10px;
+    background: transparent;
+    margin: 4px 2px;
+}
+QScrollArea QScrollBar::handle:vertical {
+    background: #A8BAD4;
+    border-radius: 3px;
+    min-height: 20px;
+}
+QScrollArea QScrollBar::handle:vertical:hover {
+    background: #758EB7;
+}
+QScrollArea QScrollBar::add-line:vertical,
+QScrollArea QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QScrollArea QScrollBar::add-page:vertical,
+QScrollArea QScrollBar::sub-page:vertical {
+    background: transparent;
 }

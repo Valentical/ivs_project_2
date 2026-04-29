@@ -8,6 +8,8 @@
 #include "helpdialog.h"
 #include <QFile>
 #include <QApplication>
+#include <QMessageBox>
+#include "quitdialog.h"
 
 /**
  * @brief Constructs the main window, initializes UI components and loads stylesheet.
@@ -118,10 +120,10 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     modLayout->setSpacing(0);
     QLabel *modMain = new QLabel("%");
     modMain->setAlignment(Qt::AlignCenter);
-    modMain->setStyleSheet("font-size: 15px; color: #5F5E5A; background: transparent;");
+    modMain->setStyleSheet("font-size: 15px; color: #1A3A5C; background: transparent;");
     QLabel *modSub = new QLabel("mod");
     modSub->setAlignment(Qt::AlignCenter);
-    modSub->setStyleSheet("font-size: 8px; color: #5F5E5A; background: transparent;");
+    modSub->setStyleSheet("font-size: 8px; color: #1A3A5C; background: transparent;");
     modLayout->addWidget(modMain);
     modLayout->addWidget(modSub);
     connect(btnMod, &QPushButton::clicked, this, [this]() {
@@ -321,7 +323,11 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
         case Qt::Key_N:           onButtonClicked('n'); break;  // negate (+/-)
 
         // close application
-        case Qt::Key_Escape:    QApplication::quit(); break;
+        case Qt::Key_Escape: {
+            QuitDialog dialog(this);
+            dialog.exec();
+            break;
+        }
 
         // help dialog
         case Qt::Key_F1: {

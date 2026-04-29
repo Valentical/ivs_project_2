@@ -2,5 +2,6 @@
     <qresource>
         <file>styles/mainwindow.qss</file>
         <file>styles/helpdialog.qss</file>
+        <file>styles/quitdialog.qss</file>
     </qresource>
 </RCC>

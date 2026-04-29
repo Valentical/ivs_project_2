@@ -1,0 +1,42 @@
+QDialog {
+    font-family: sans-serif;
+    background-color: #F5F5F5;
+}
+QWidget#header {
+    background-color: #F5F5F5;
+}
+QLabel#quitTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1A3A5C;
+}
+QLabel#quitSubtitle {
+    font-size: 11px;
+    color: #3A5A7C;
+}
+QFrame#divider {
+    color: #D3D1C7;
+}
+QPushButton {
+    padding: 6px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    min-height: 0px;
+}
+QPushButton#cancelBtn {
+    border: 1px solid #A8BAD4;
+    background-color: #F5F5F5;
+    color: #1A3A5C;
+}
+QPushButton#cancelBtn:pressed {
+    background-color: #A8BAD4;
+    border: 1px solid #8AAAC8;
+}
+QPushButton#quitBtn {
+    border: none;
+    background-color: #2C2C2A;
+    color: #F1EFE8;
+}
+QPushButton#quitBtn:pressed {
+    background-color: #444441;
+}

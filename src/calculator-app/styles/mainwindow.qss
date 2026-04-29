@@ -1,11 +1,12 @@
 QWidget {
     font-family: sans-serif;
     font-size: 15px;
+    background-color: #F5F5F5;
 }
 QWidget#display {
-    background-color: #F1EFE8;
-    border-bottom: 1px solid #D3D1C7;
-        border-top: 1px solid #D3D1C7;
+    background-color: #F5F5F5;
+    border-top: 1px solid #EBEBEB;
+    border-bottom: 1px solid #EBEBEB;
 }
 QLabel#displayOperation {
     font-size: 11px;
@@ -28,44 +29,57 @@ QPushButton {
     min-height: 44px;
     font-size: 15px;
 }
-QPushButton[style-type="mem-read"] {
-    background-color: #E1F5EE;
-    border: 1px solid #9FE1CB;
-    color: #085041;
-    font-size: 12px;
-}
-QPushButton[style-type="mem-write"] {
-    background-color: #E6F1FB;
-    border: 1px solid #B5D4F4;
-    color: #0C447C;
-    font-size: 12px;
-}
 QPushButton[style-type="digit"] {
     background-color: #FFFFFF;
     border: 1px solid #D3D1C7;
     color: #2C2C2A;
 }
-QPushButton[style-type="op"] {
-    background-color: #F1EFE8;
-    border: 1px solid #B4B2A9;
+QPushButton[style-type="digit"]:pressed {
+    background-color: #E8E8E8;
+    border: 1px solid #B0AEA8;
     color: #2C2C2A;
+}
+QPushButton[style-type="op"] {
+    background-color: #C4D2E6;
+    border: 1px solid #A8BAD4;
+    color: #1A3A5C;
     font-size: 17px;
 }
+QPushButton[style-type="op"]:pressed {
+    background-color: #A8BAD4;
+    border: 1px solid #8AAAC8;
+    color: #1A3A5C;
+}
 QPushButton[style-type="fn"] {
-    background-color: #F1EFE8;
-    border: 1px solid #B4B2A9;
-    color: #5F5E5A;
+    background-color: #C4D2E6;
+    border: 1px solid #A8BAD4;
+    color: #1A3A5C;
     font-size: 12px;
 }
+QPushButton[style-type="fn"]:pressed {
+    background-color: #A8BAD4;
+    border: 1px solid #8AAAC8;
+    color: #1A3A5C;
+}
 QPushButton[style-type="util"] {
-    background-color: #F1EFE8;
-    border: 1px solid #B4B2A9;
-    color: #5F5E5A;
+    background-color: #C4D2E6;
+    border: 1px solid #A8BAD4;
+    color: #1A3A5C;
+}
+QPushButton[style-type="util"]:pressed {
+    background-color: #A8BAD4;
+    border: 1px solid #8AAAC8;
+    color: #1A3A5C;
 }
 QPushButton[style-type="clear"] {
-    background-color: #FCEBEB;
-    border: 1px solid #F7C1C1;
-    color: #A32D2D;
+    background-color: #758EB7;
+    border: 1px solid #5A73A0;
+    color: #FFFFFF;
+}
+QPushButton[style-type="clear"]:pressed {
+    background-color: #5A73A0;
+    border: 1px solid #3D5A8A;
+    color: #FFFFFF;
 }
 QPushButton[style-type="equals"] {
     background-color: #2C2C2A;
@@ -74,45 +88,44 @@ QPushButton[style-type="equals"] {
     font-size: 18px;
     font-weight: 500;
 }
+QPushButton[style-type="equals"]:pressed {
+    background-color: #444441;
+    color: #F1EFE8;
+}
 QPushButton[style-type="mem-read"] {
-    background-color: #E1F5EE;
-    border: 1px solid #9FE1CB;
-    color: #085041;
+    background-color: #D9BDD4;
+    border: 1px solid #C4A0BC;
+    color: #5C1A4A;
     font-size: 12px;
 }
+QPushButton[style-type="mem-read"]:pressed {
+    background-color: #C4A0BC;
+    border: 1px solid #A8809E;
+    color: #5C1A4A;
+}
 QPushButton[style-type="mem-write"] {
-    background-color: #E6F1FB;
-    border: 1px solid #B5D4F4;
-    color: #0C447C;
+    background-color: #C4BBD5;
+    border: 1px solid #A99CC0;
+    color: #3A2860;
     font-size: 12px;
+}
+QPushButton[style-type="mem-write"]:pressed {
+    background-color: #A99CC0;
+    border: 1px solid #8A7DAA;
+    color: #3A2860;
 }
 QPushButton:hover {
     opacity: 0.85;
 }
-QPushButton:pressed {
-    background-color: #D3D1C7;
-}
-QPushButton[style-type="mem-read"]:pressed {
-    background-color: #9FE1CB;
-}
-QPushButton[style-type="mem-write"]:pressed {
-    background-color: #B5D4F4;
-}
-QPushButton[style-type="clear"]:pressed {
-    background-color: #F09595;
-}
-QPushButton[style-type="equals"]:pressed {
-    background-color: #444441;
-}
 QLabel#footer {
     font-size: 10px;
-    color: #B4B2A9;
+    color: #8A8880;
     padding: 1px 0;
 }
 QPushButton#helpBtn {
     border: none;
     background: transparent;
-    color: #B4B2A9;
+    color: #8A8880;
     font-size: 10px;
     min-height: 0px;
     padding: 0;

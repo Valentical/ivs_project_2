@@ -7,11 +7,13 @@ TEMPLATE  = app
 SOURCES  += main.cpp \
             mainwindow.cpp \
             helpdialog.cpp \
+            quitdialog.cpp \
             ../calc.cpp \
             ../matlib.cpp
 
 HEADERS  += mainwindow.h \
             helpdialog.h \
+            quitdialog.h \
             ../calc.h \
             ../matlib.h
 
