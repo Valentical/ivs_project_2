@@ -1,1 +1,25 @@
-tento soubor bude obsahovat rozdil mezi planem projektu a skutecnosti
+===================================
+Rozdíly mezi plánem a skutečností
+===================================
+Skupina: KBKprofi s. r. o. Kamkumačky Bany Kondenzátorek
+Členové: Jiří Švec (xsvecji00), Šimon Maňásek(xmanass00), Matouš Pekař (xpekarm00), Michal Bína (xbinami00)
+
+-----------------------------------
+Komunikace
+-----------------------------------
+- Discord splnil očekávání. Denní ping se moc neprosadil, jelikož se to ukázalo jako nepotřebné.
+- Pár schůzek se uskutečnilo, kvůli věcem, které vyžadovaly větší pozornost.  
+
+----------------------------------
+Systém pro správu verzí a hosting
+----------------------------------
+- Git jsme využívali tak, jak bylo v plánu.
+
+---------------------------------
+Fáze vývoje a rozdělení práce
+---------------------------------
+- Některé věci byly v plánu špatně navrženy a tak se mírně musely upravit termíny. 
+  Příkladem může být to, že nelze vytvořit testy pro TDD matematické knihovny dokud neexistuje hlavičkový soubor,
+  podle kterého by se poznalo rozhraní. Bylo tedy třeba prvně vytvořit hlavičkový soubor, poté testy
+  a až na konec se mohla naimplementovat matematická knihovna.
+- Některé věci se trochu protáhly a to mírně zpozdilo development.
