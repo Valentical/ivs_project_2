@@ -39,8 +39,8 @@ src/run_tests
 src/stddev
 
 # Doxygen documentation
-src/html/
-src/latex/
+src/documentation
+src/warning_doxy.txt
 
 # Pack zip
 *.zip
