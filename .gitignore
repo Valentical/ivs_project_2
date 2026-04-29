@@ -40,6 +40,7 @@ src/stddev
 
 # Doxygen documentation
 src/documentation
+src/warning_doxy.txt
 
 # Pack zip
 *.zip
