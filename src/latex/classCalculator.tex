@@ -1,0 +1,249 @@
+\doxysection{Calculator Class Reference}
+\hypertarget{classCalculator}{}\label{classCalculator}\index{Calculator@{Calculator}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classCalculator_a688add96e889abd3a26c4818a1b590c4}{action}} (char input)
+\begin{DoxyCompactList}\small\item\em Process single character input. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_ad3a79ac739640901a68d6635a534acb9}{enter\+\_\+number}} (char input)
+\begin{DoxyCompactList}\small\item\em Add a digit or decimal point to current number. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{classCalculator_afd00ca3f2472e9f945ab8ade1ea3d782}{format\+\_\+double}} (double result)
+\begin{DoxyCompactList}\small\item\em Convert double to formatted string. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_af6d3eebe2189c1398e17c67e4068d737}{operation}} (char input)
+\begin{DoxyCompactList}\small\item\em Apply binary operation. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_ad13c6153244a4a581f6e74f653f01cf3}{apply\+\_\+operation}} ()
+\begin{DoxyCompactList}\small\item\em Applies the last operation to the current result. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_a8ab6ed2e36d851efdf2125801a8b1097}{unary\+\_\+operation}} (char op)
+\begin{DoxyCompactList}\small\item\em Apply unary operation to result. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_a72fda20358f88e430050ae895d223e44}{negate}} ()
+\begin{DoxyCompactList}\small\item\em Negate current number. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_a797606c166c347a2f4cc2b617c4a11b6}{backspace}} ()
+\begin{DoxyCompactList}\small\item\em Remove last digit from current number. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_ac4a03e4c7d48d4d9bbb3d1c3708dd01f}{clear}} ()
+\begin{DoxyCompactList}\small\item\em Clear calculator. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_a4267474b9fbf220ecb056682fab16c95}{memory\+\_\+write}} (char input)
+\begin{DoxyCompactList}\small\item\em Write result to memory. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classCalculator_ad547e361b112522b89228b2bb546fad6}{memory\+\_\+read}} (char input)
+\begin{DoxyCompactList}\small\item\em Read value from memory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classCalculator_a674f485bcc900869ed101651bebf5618}\label{classCalculator_a674f485bcc900869ed101651bebf5618} 
+double {\bfseries result} = 0
+\item 
+\Hypertarget{classCalculator_aeff5731f5a12051d0eda127a6373ee64}\label{classCalculator_aeff5731f5a12051d0eda127a6373ee64} 
+double {\bfseries current\+\_\+number} = 0
+\item 
+\Hypertarget{classCalculator_a4904685b28b5c6095e11fc06118dacf1}\label{classCalculator_a4904685b28b5c6095e11fc06118dacf1} 
+double {\bfseries last\+\_\+operand\+\_\+number} = 0
+\item 
+\Hypertarget{classCalculator_a247968e1a2108400eb44d4ad353a9298}\label{classCalculator_a247968e1a2108400eb44d4ad353a9298} 
+bool {\bfseries dot\+\_\+used} = false
+\item 
+\Hypertarget{classCalculator_a947cb4ec48e7213108cadd9a33864c9a}\label{classCalculator_a947cb4ec48e7213108cadd9a33864c9a} 
+char {\bfseries last\+\_\+operation} = 0
+\item 
+\Hypertarget{classCalculator_af717d9b372ddfdfca16f62a9a306a91b}\label{classCalculator_af717d9b372ddfdfca16f62a9a306a91b} 
+char {\bfseries previous\+\_\+operation} = 0
+\item 
+\Hypertarget{classCalculator_afeb3b72b3982792b55ad2b6ad4d96da7}\label{classCalculator_afeb3b72b3982792b55ad2b6ad4d96da7} 
+bool {\bfseries has\+\_\+new\+\_\+number} = false
+\item 
+\Hypertarget{classCalculator_a5a5935fe833b1094235fb23e07e4cb8b}\label{classCalculator_a5a5935fe833b1094235fb23e07e4cb8b} 
+State {\bfseries state} = ENTERING\+\_\+\+NUMBER
+\item 
+\Hypertarget{classCalculator_a57f2cc86eab000f5a9b0ee9941019aff}\label{classCalculator_a57f2cc86eab000f5a9b0ee9941019aff} 
+std::\+string {\bfseries display\+\_\+result} = "{}"{}
+\item 
+\Hypertarget{classCalculator_ac397d030371c0941021a01e9e6881419}\label{classCalculator_ac397d030371c0941021a01e9e6881419} 
+std::\+string {\bfseries display\+\_\+number} = "{}"{}
+\item 
+\Hypertarget{classCalculator_aab243debe56a53b9cbebca4937db5927}\label{classCalculator_aab243debe56a53b9cbebca4937db5927} 
+const double {\bfseries SCIENCE\+\_\+\+UPPER\+\_\+\+THRESHOLD} = 1e10
+\item 
+\Hypertarget{classCalculator_a200e7631bd95a901c64d0e76a3b03d62}\label{classCalculator_a200e7631bd95a901c64d0e76a3b03d62} 
+const double {\bfseries SCIENCE\+\_\+\+LOWER\+\_\+\+THRESHOLD} = 1e-\/6
+\item 
+\Hypertarget{classCalculator_ad3c361ddbe38727646c8d378a73d918a}\label{classCalculator_ad3c361ddbe38727646c8d378a73d918a} 
+const unsigned char {\bfseries SCIENCE\+\_\+\+PRECISION} = 6
+\item 
+\Hypertarget{classCalculator_ad8029e1b0bb51da0b6d922707c0d62b0}\label{classCalculator_ad8029e1b0bb51da0b6d922707c0d62b0} 
+const unsigned char {\bfseries FIXED\+\_\+\+PRECISION} = 10
+\item 
+\Hypertarget{classCalculator_a4ae1953302ddf0613000ea15e59f0f8e}\label{classCalculator_a4ae1953302ddf0613000ea15e59f0f8e} 
+const unsigned char {\bfseries DISPLAY\+\_\+\+LENGHT} = 20
+\item 
+\Hypertarget{classCalculator_ae7acd453a9d65d3a81dadffab7af5e0e}\label{classCalculator_ae7acd453a9d65d3a81dadffab7af5e0e} 
+std::\+unordered\+\_\+map$<$ char, double $>$ {\bfseries mem}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{classCalculator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classCalculator_a688add96e889abd3a26c4818a1b590c4}\index{Calculator@{Calculator}!action@{action}}
+\index{action@{action}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{action()}{action()}}
+{\footnotesize\ttfamily \label{classCalculator_a688add96e889abd3a26c4818a1b590c4} 
+void Calculator::\+action (\begin{DoxyParamCaption}\item[{char}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Process single character input. 
+
+Calls appropriate method based on input:\+ digits, operations, unary, clear, negate, backspace, memory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & Character input. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classCalculator_ad13c6153244a4a581f6e74f653f01cf3}\index{Calculator@{Calculator}!apply\_operation@{apply\_operation}}
+\index{apply\_operation@{apply\_operation}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{apply\_operation()}{apply\_operation()}}
+{\footnotesize\ttfamily \label{classCalculator_ad13c6153244a4a581f6e74f653f01cf3} 
+void Calculator::\+apply\+\_\+operation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Applies the last operation to the current result. 
+
+Updates calculator\textquotesingle{}s result by applying the operation stored in last\+\_\+operation to the current\+\_\+number. If no operation is set, the current\+\_\+number becomes the result. \Hypertarget{classCalculator_a797606c166c347a2f4cc2b617c4a11b6}\index{Calculator@{Calculator}!backspace@{backspace}}
+\index{backspace@{backspace}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{backspace()}{backspace()}}
+{\footnotesize\ttfamily \label{classCalculator_a797606c166c347a2f4cc2b617c4a11b6} 
+void Calculator::\+backspace (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Remove last digit from current number. 
+
+Updates current\+\_\+number and display\+\_\+number. If display becomes empty, current\+\_\+number is set to 0. \Hypertarget{classCalculator_ac4a03e4c7d48d4d9bbb3d1c3708dd01f}\index{Calculator@{Calculator}!clear@{clear}}
+\index{clear@{clear}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{classCalculator_ac4a03e4c7d48d4d9bbb3d1c3708dd01f} 
+void Calculator::\+clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Clear calculator. 
+
+Resets result, current number, display, and state. \Hypertarget{classCalculator_ad3a79ac739640901a68d6635a534acb9}\index{Calculator@{Calculator}!enter\_number@{enter\_number}}
+\index{enter\_number@{enter\_number}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{enter\_number()}{enter\_number()}}
+{\footnotesize\ttfamily \label{classCalculator_ad3a79ac739640901a68d6635a534acb9} 
+void Calculator::\+enter\+\_\+number (\begin{DoxyParamCaption}\item[{char}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Add a digit or decimal point to current number. 
+
+If calculator is showing result, clear it first. Updates display\+\_\+number and current\+\_\+number.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & Digit \textquotesingle{}0\textquotesingle{}-\/\textquotesingle{}9\textquotesingle{} or decimal \textquotesingle{}.\textquotesingle{}/\+\textquotesingle{},\textquotesingle{}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classCalculator_afd00ca3f2472e9f945ab8ade1ea3d782}\index{Calculator@{Calculator}!format\_double@{format\_double}}
+\index{format\_double@{format\_double}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{format\_double()}{format\_double()}}
+{\footnotesize\ttfamily \label{classCalculator_afd00ca3f2472e9f945ab8ade1ea3d782} 
+std::\+string Calculator::\+format\+\_\+double (\begin{DoxyParamCaption}\item[{double}]{result}{}\end{DoxyParamCaption})}
+
+
+
+Convert double to formatted string. 
+
+Uses fixed or scientific notation depending on number size. Removes redundant zeros for fixed notation.
+
+
+\begin{DoxyParams}{Parameters}
+{\em result} & Number to format. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Formatted string. 
+\end{DoxyReturn}
+\Hypertarget{classCalculator_ad547e361b112522b89228b2bb546fad6}\index{Calculator@{Calculator}!memory\_read@{memory\_read}}
+\index{memory\_read@{memory\_read}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{memory\_read()}{memory\_read()}}
+{\footnotesize\ttfamily \label{classCalculator_ad547e361b112522b89228b2bb546fad6} 
+void Calculator::\+memory\+\_\+read (\begin{DoxyParamCaption}\item[{char}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Read value from memory. 
+
+Updates current\+\_\+number and display\+\_\+number.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & Memory key character. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classCalculator_a4267474b9fbf220ecb056682fab16c95}\index{Calculator@{Calculator}!memory\_write@{memory\_write}}
+\index{memory\_write@{memory\_write}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{memory\_write()}{memory\_write()}}
+{\footnotesize\ttfamily \label{classCalculator_a4267474b9fbf220ecb056682fab16c95} 
+void Calculator::\+memory\+\_\+write (\begin{DoxyParamCaption}\item[{char}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Write result to memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & Memory key character. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classCalculator_a72fda20358f88e430050ae895d223e44}\index{Calculator@{Calculator}!negate@{negate}}
+\index{negate@{negate}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{negate()}{negate()}}
+{\footnotesize\ttfamily \label{classCalculator_a72fda20358f88e430050ae895d223e44} 
+void Calculator::\+negate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Negate current number. 
+
+If number is positive, make it negative, and vice versa. Updates display\+\_\+number and current\+\_\+number. \Hypertarget{classCalculator_af6d3eebe2189c1398e17c67e4068d737}\index{Calculator@{Calculator}!operation@{operation}}
+\index{operation@{operation}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{operation()}{operation()}}
+{\footnotesize\ttfamily \label{classCalculator_af6d3eebe2189c1398e17c67e4068d737} 
+void Calculator::\+operation (\begin{DoxyParamCaption}\item[{char}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Apply binary operation. 
+
+If new number entered, first update result using last operation. Updates display\+\_\+result, display\+\_\+number, and current\+\_\+number.
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & Operation character. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classCalculator_a8ab6ed2e36d851efdf2125801a8b1097}\index{Calculator@{Calculator}!unary\_operation@{unary\_operation}}
+\index{unary\_operation@{unary\_operation}!Calculator@{Calculator}}
+\doxysubsubsection{\texorpdfstring{unary\_operation()}{unary\_operation()}}
+{\footnotesize\ttfamily \label{classCalculator_a8ab6ed2e36d851efdf2125801a8b1097} 
+void Calculator::\+unary\+\_\+operation (\begin{DoxyParamCaption}\item[{char}]{op}{}\end{DoxyParamCaption})}
+
+
+
+Apply unary operation to result. 
+
+Supports factorial \textquotesingle{}!\textquotesingle{} and repeat \textquotesingle{}=\textquotesingle{}. Updates display\+\_\+number and sets state to SHOWING\+\_\+\+RESULT.
+
+
+\begin{DoxyParams}{Parameters}
+{\em op} & Unary operation character. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{calc_8h}{calc.\+h}}\item 
+\doxymbox{\hyperlink{calc_8cpp}{calc.\+cpp}}\end{DoxyCompactItemize}
