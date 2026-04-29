@@ -5,12 +5,8 @@ CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra
 LDLIBS   = -lgtest -lgtest_main -pthread
 
-# Calculator executable name
-EXECUTABLE = calculator
 # Test executable name
 TEST_BIN   = run_tests
-# Profiling executable name
-STDDEV_BIN = stddev
 # Qt source directory
 QT_SRC     = calculator-app
 # Qt build directory
@@ -18,46 +14,29 @@ QT_BUILD   = $(QT_SRC)/build
 # qmake binary
 QMAKE      = qmake6
 
-.PHONY: all pack clean test run doc stddev help qt run-qt
+.PHONY: all pack clean test run doc stddev help
 
-# Default target - builds calculator and profiling program
-all: $(EXECUTABLE) $(STDDEV_BIN) qt
+# Default target - builds and runs the Qt GUI calculator
+all: $(QT_BUILD)/calculator
+	./$(QT_BUILD)/calculator
 
-# Build the calculator
-$(EXECUTABLE): calc.cpp matlib.cpp matlib.h
-	$(CXX) $(CXXFLAGS) -o $@ calc.cpp matlib.cpp $(LDLIBS)
+# Build Qt GUI calculator
+$(QT_BUILD)/calculator: $(QT_SRC)/calculator.pro
+	mkdir -p $(QT_BUILD)
+	cd $(QT_BUILD) && $(QMAKE) ../calculator.pro && $(MAKE)
+
+# Run the Qt GUI calculator
+run: $(QT_BUILD)/calculator
+	./$(QT_BUILD)/calculator
 
 # Build the profiling program
-$(STDDEV_BIN): profiling.cpp matlib.cpp matlib.h
-	$(CXX) $(CXXFLAGS) -o $@ profiling.cpp matlib.cpp
-
-# Run the stddev profiling program - reads numbers from stdin
-# Usage: make stddev
-#        make stddev INPUT=data.txt
-stddev: $(STDDEV_BIN)
-ifdef INPUT
-	./$(STDDEV_BIN) < $(INPUT)
-else
-	./$(STDDEV_BIN)
-endif
+stddev: profiling.cpp matlib.cpp matlib.h
+	$(CXX) $(CXXFLAGS) -o stddev profiling.cpp matlib.cpp
 
 # Build and run math library tests
 test: matlib.cpp matlib.h
 	$(CXX) $(CXXFLAGS) -o $(TEST_BIN) ../tests/tdd_tests.cpp matlib.cpp $(LDLIBS)
 	./$(TEST_BIN)
-
-# Run the terminal calculator
-run: $(EXECUTABLE)
-	./$(EXECUTABLE)
-
-# Build Qt GUI calculator
-qt: $(QT_SRC)/calculator.pro
-	mkdir -p $(QT_BUILD)
-	cd $(QT_BUILD) && $(QMAKE) ../calculator.pro && $(MAKE)
-
-# Run the Qt GUI calculator
-run-qt: qt
-	./$(QT_BUILD)/calculator
 
 # Generate documentation
 doc:
@@ -69,7 +48,7 @@ pack:
 
 # Remove generated files
 clean:
-	rm -f *.o $(EXECUTABLE) $(TEST_BIN) $(STDDEV_BIN)
+	rm -f $(TEST_BIN) stddev
 	rm -rf $(QT_BUILD)
 	rm -f $(QT_SRC)/*.o
 	rm -f $(QT_SRC)/calculator
@@ -82,12 +61,10 @@ clean:
 # Print usage information
 help:
 	@echo "Available targets:"
-	@echo "  make all     - build calculator and profiling program"
+	@echo "  make all     - build and run Qt GUI calculator"
+	@echo "  make run     - run the Qt GUI calculator"
 	@echo "  make test    - build and run math library tests"
-	@echo "  make run     - run the terminal calculator"
-	@echo "  make run-qt  - run the Qt GUI calculator"
-	@echo "  make qt      - build Qt GUI calculator"
 	@echo "  make doc     - generate documentation (Doxygen)"
-	@echo "  make stddev  - run the profiling program"
+	@echo "  make stddev  - build the profiling program"
 	@echo "  make pack    - pack the project for submission"
 	@echo "  make clean   - remove generated files"
