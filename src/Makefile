@@ -1,5 +1,6 @@
 # IVS Project 2 - Makefile
 # Run from the src/ directory
+# Author: Matouš Pekař (xpekarm00)
 
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra
