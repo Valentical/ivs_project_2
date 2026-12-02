@@ -60,6 +60,7 @@ src/calculator-app/build/
 # System files
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
 .vscode/c_cpp_properties.json
 src/numbers.txt
 src/profiling
