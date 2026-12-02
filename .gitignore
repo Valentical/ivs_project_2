@@ -67,3 +67,7 @@ src/profiling
 profiling/stddev
 profiling/data_1000000.txt
 profiling/numbers.txt
+
+# Installer binaries (distributed via GitHub Releases)
+*.AppImage
+installers/installer-profiling/profiling

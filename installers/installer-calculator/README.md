@@ -1,8 +1,10 @@
 ### Instalace
 
-Přejděte do složky, kde se nachází binární soubor a instalační skripty (typicky `installer-calculator`), a spusťte:
+Stáhněte `installer-calculator.zip` ze stránky [Releases](https://github.com/Valentical/ivs_project_2/releases), rozbalte ho a spusťte:
 
 ```
+unzip installer-calculator.zip
+cd installer-calculator
 chmod +x install.sh
 ./install.sh
 ```
