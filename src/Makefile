@@ -31,8 +31,8 @@ run: $(QT_BUILD)/calculator
 	./$(QT_BUILD)/calculator
 
 # Build the profiling program
-stddev: profiling.cpp matlib.cpp matlib.h
-	$(CXX) $(CXXFLAGS) -o stddev profiling.cpp matlib.cpp
+stddev: ../profiling/profiling.cpp matlib.cpp matlib.h
+	$(CXX) $(CXXFLAGS) -o stddev ../profiling/profiling.cpp matlib.cpp
 
 # Build and run math library tests
 test: matlib.cpp matlib.h
@@ -45,7 +45,7 @@ doc:
 
 # Pack the project for submission
 pack:
-	cd .. && zip -r xsvecji00_xmanass00_xpekarm00_xbinami00.zip src/ tests/ Makefile README.md
+	cd .. && zip -r xsvecji00_xmanass00_xpekarm00_xbinami00.zip src/ tests/ profiling/ README.md
 
 # Remove generated files
 clean:
